@@ -1,0 +1,2 @@
+- Do not show results to the user until the verifier has reported back.
+- Give the verifier only the shortlist JSON and the hard requirements, nothing else.

@@ -1,0 +1,1147 @@
+{
+  "search_date": "2026-12-06",
+  "requirements": {
+    "min_price_ils": 2500,
+    "max_price_ils": 4000,
+    "os": "Windows (included)",
+    "hdmi": true,
+    "usb_c_charging": true
+  },
+  "laptops": [
+    {
+      "model": "Dell Pro 14 Essential PV14250-5740",
+      "brand": "Dell",
+      "cpu_model": "Intel Core 5 120U",
+      "cpu_tier": "Mid",
+      "ram_gb": 16,
+      "ram_upgradable": "yes",
+      "storage_gb": 512,
+      "storage_type": "SSD (M.2 2230 NVMe)",
+      "screen_inch": 14,
+      "screen_resolution": "1920x1200",
+      "panel_type": "IPS",
+      "weight_kg": 1.54,
+      "has_hdmi": true,
+      "usb_c_charging": true,
+      "os": "Windows 11 Pro",
+      "warranty": "Official IL",
+      "warranty_years": 3,
+      "condition": "new",
+      "keyboard_hebrew": "unverified",
+      "sub_scores": {
+        "build": 65,
+        "performance": 65,
+        "future": 82,
+        "screen": 65
+      },
+      "offers": [
+        {
+          "store": "Noptek (נופטק מחשבים)",
+          "price_ils": 3389,
+          "url": "https://www.zap.co.il/compmodels.aspx?modelid=1256327",
+          "checked_date": "2026-12-06",
+          "in_stock": true
+        },
+        {
+          "store": "Half Free (חצי חינם)",
+          "price_ils": 3449,
+          "url": "https://www.zap.co.il/compmodels.aspx?modelid=1256327",
+          "checked_date": "2026-12-06",
+          "in_stock": true
+        },
+        {
+          "store": "CIS Computers",
+          "price_ils": 3653,
+          "url": "https://www.zap.co.il/compmodels.aspx?modelid=1256327",
+          "checked_date": "2026-12-06",
+          "in_stock": true
+        }
+      ],
+      "warnings": [
+        "'New' not stated on listing",
+        "HDMI 1.4 (max 1080p60)",
+        "Charger type in box unknown (USB-C or barrel)"
+      ],
+      "notes": "Entry ('Essential') tier of Dell's business line. Zap does not list USB-C.",
+      "verification": {
+        "status": "pass",
+        "date": "2026-12-06"
+      },
+      "warranty_provider": "Not named on Zap (official-importer offer: Noptek)"
+    },
+    {
+      "model": "Dell Pro 14 PC14250-5433",
+      "brand": "Dell",
+      "cpu_model": "Intel Core 5 120U",
+      "cpu_tier": "Mid",
+      "ram_gb": 16,
+      "ram_upgradable": "yes",
+      "storage_gb": 512,
+      "storage_type": "SSD",
+      "screen_inch": 14,
+      "screen_resolution": "1920x1200",
+      "panel_type": "IPS",
+      "weight_kg": 1.35,
+      "has_hdmi": true,
+      "usb_c_charging": true,
+      "os": "Windows 11 Pro",
+      "warranty": "Official IL",
+      "warranty_years": 3,
+      "condition": "new",
+      "keyboard_hebrew": "unverified",
+      "sub_scores": {
+        "build": 78,
+        "performance": 65,
+        "future": 82,
+        "screen": 65
+      },
+      "offers": [
+        {
+          "store": "Zap external seller",
+          "price_ils": 3837,
+          "url": "https://www.zap.co.il/compmodels.aspx?modelid=1253198",
+          "checked_date": "2026-12-06",
+          "in_stock": true
+        },
+        {
+          "store": "PC Online (פיסי אונליין)",
+          "price_ils": 3839,
+          "url": "https://www.zap.co.il/compmodels.aspx?modelid=1253198",
+          "checked_date": "2026-12-06",
+          "in_stock": true
+        }
+      ],
+      "warnings": [
+        "'New' not stated on listing"
+      ],
+      "notes": "Dell lists 14\" FHD+ 1920x1200 IPS; Zap says 1920x1080 (likely Zap error). Thunderbolt 4 + USB-C, both with Power Delivery; 65W USB-C adapter.",
+      "verification": {
+        "status": "pass",
+        "date": "2026-12-06"
+      },
+      "warranty_provider": "Not named on Zap (offers marked official importer)"
+    },
+    {
+      "model": "HP ProBook 460 G11 A38HZET",
+      "brand": "HP",
+      "cpu_model": "Intel Core Ultra 5 125U",
+      "cpu_tier": "Mid",
+      "ram_gb": 16,
+      "ram_upgradable": "yes",
+      "storage_gb": 1024,
+      "storage_type": "SSD",
+      "screen_inch": 16,
+      "screen_resolution": "1920x1200",
+      "panel_type": "IPS",
+      "weight_kg": 1.74,
+      "has_hdmi": true,
+      "usb_c_charging": true,
+      "os": "Windows 11 Pro",
+      "warranty": "Unknown",
+      "warranty_years": 1,
+      "condition": "new",
+      "keyboard_hebrew": "unverified",
+      "sub_scores": {
+        "build": 78,
+        "performance": 70,
+        "future": 58,
+        "screen": 75
+      },
+      "offers": [
+        {
+          "store": "TLV Media Center",
+          "price_ils": 3975,
+          "url": "https://www.zap.co.il/compmodels.aspx?modelid=1238474",
+          "checked_date": "2026-12-06",
+          "in_stock": true
+        }
+      ],
+      "warnings": [
+        "'New' not stated on listing",
+        "Importer not stated",
+        "Only 1 offer under ₪4,000"
+      ],
+      "notes": "Second offer on Zap is ₪6,124.",
+      "verification": {
+        "status": "pass",
+        "date": "2026-12-06"
+      },
+      "warranty_provider": "Not stated by the store (importer not stated)"
+    },
+    {
+      "model": "Lenovo ThinkPad E14 Gen 6 21M7000NIV",
+      "brand": "Lenovo",
+      "cpu_model": "Intel Core Ultra 5 125U",
+      "cpu_tier": "Mid",
+      "ram_gb": 8,
+      "ram_upgradable": "yes",
+      "storage_gb": 256,
+      "storage_type": "SSD",
+      "screen_inch": 14,
+      "screen_resolution": "1920x1200",
+      "panel_type": "IPS",
+      "weight_kg": 1.44,
+      "has_hdmi": true,
+      "usb_c_charging": true,
+      "os": "Windows 11 Pro",
+      "warranty": "Unknown",
+      "warranty_years": 3,
+      "condition": "new",
+      "keyboard_hebrew": "unverified",
+      "sub_scores": {
+        "build": 80,
+        "performance": 45,
+        "future": 85,
+        "screen": 62
+      },
+      "offers": [
+        {
+          "store": "TLV Media Center",
+          "price_ils": 3840,
+          "url": "https://www.zap.co.il/compmodels.aspx?modelid=1227612",
+          "checked_date": "2026-12-06",
+          "in_stock": true
+        }
+      ],
+      "warnings": [
+        "'New' not stated on listing",
+        "8 GB RAM",
+        "256 GB SSD",
+        "Importer not stated"
+      ],
+      "notes": "Lenovo PSREF: 2 SODIMM slots, no soldered RAM (up to 64 GB); 2 M.2 slots; 65W USB-C adapter. Second Zap offer is ₪7,424.",
+      "verification": {
+        "status": "pass",
+        "date": "2026-12-06"
+      },
+      "warranty_provider": "Not stated by the store (importer not stated)"
+    },
+    {
+      "model": "Asus ExpertBook B1 B1400CBA-EB2001X",
+      "brand": "Asus",
+      "cpu_model": "Intel Core i5-1235U (12th gen)",
+      "cpu_tier": "Mid",
+      "ram_gb": 8,
+      "ram_upgradable": "yes",
+      "storage_gb": 512,
+      "storage_type": "SSD",
+      "screen_inch": 14,
+      "screen_resolution": "1920x1080",
+      "panel_type": "unverified",
+      "weight_kg": 1.45,
+      "has_hdmi": true,
+      "usb_c_charging": true,
+      "os": "Windows 11 Pro",
+      "warranty": "Official IL",
+      "warranty_years": null,
+      "condition": "new",
+      "keyboard_hebrew": "unverified",
+      "sub_scores": {
+        "build": 60,
+        "performance": 45,
+        "future": 45,
+        "screen": 45
+      },
+      "offers": [
+        {
+          "store": "Office Pro (אופיס פרו)",
+          "price_ils": 3790,
+          "url": "https://www.zap.co.il/compmodels.aspx?modelid=1199970",
+          "checked_date": "2026-12-06",
+          "in_stock": true
+        }
+      ],
+      "warnings": [
+        "'New' not stated on listing",
+        "8 GB DDR4 RAM",
+        "Older CPU (12th gen, 2022)",
+        "8 GB soldered + 1 free slot",
+        "Ships with barrel charger; USB-C charging via Thunderbolt 4 only",
+        "Warranty length not stated on Zap (verifier)"
+      ],
+      "notes": "Asus techspec: 8 GB DDR4 on board + 1 SODIMM (max 40 GB); extra 2.5\" SATA bay. Panel type not stated.",
+      "verification": {
+        "status": "pass",
+        "date": "2026-12-06"
+      },
+      "warranty_provider": "Not named on Zap (offer marked official importer)"
+    },
+    {
+      "model": "Dell Latitude 3540 LT-RD33-14316",
+      "brand": "Dell",
+      "cpu_model": "Intel Core i5-1335U (13th gen)",
+      "cpu_tier": "Mid",
+      "ram_gb": 8,
+      "ram_upgradable": "yes",
+      "storage_gb": 256,
+      "storage_type": "SSD",
+      "screen_inch": 15.6,
+      "screen_resolution": "1920x1080",
+      "panel_type": "IPS",
+      "weight_kg": 1.81,
+      "has_hdmi": true,
+      "usb_c_charging": true,
+      "os": "Windows 11 Pro",
+      "warranty": "Unknown",
+      "warranty_years": 3,
+      "condition": "new",
+      "keyboard_hebrew": "unverified",
+      "sub_scores": {
+        "build": 72,
+        "performance": 48,
+        "future": 72,
+        "screen": 58
+      },
+      "offers": [
+        {
+          "store": "TLV Media Center",
+          "price_ils": 3717,
+          "url": "https://www.zap.co.il/compmodels.aspx?modelid=1197685",
+          "checked_date": "2026-12-06",
+          "in_stock": true
+        }
+      ],
+      "warnings": [
+        "'New' not stated on listing",
+        "8 GB RAM",
+        "256 GB SSD",
+        "Importer not stated",
+        "HDMI 1.4 (max 1080p60)"
+      ],
+      "notes": "Dell manual: USB-C 3.2 Gen 2 with Power Delivery + DP, 2 memory slots (DDR4), M.2 NVMe, 15.6\" FHD WVA/IPS. Model on Zap since 6/2023.",
+      "verification": {
+        "status": "pass",
+        "date": "2026-12-06"
+      },
+      "warranty_provider": "Not stated by the store (importer not stated)"
+    },
+    {
+      "model": "Dell Pro 14 Essential PV14250-5271 (KSP)",
+      "brand": "Dell",
+      "cpu_model": "Intel Core 5 120U",
+      "cpu_tier": "Mid",
+      "ram_gb": 16,
+      "ram_upgradable": "yes",
+      "storage_gb": 512,
+      "storage_type": "SSD (M.2 2230 NVMe)",
+      "screen_inch": 14,
+      "screen_resolution": "1920x1200",
+      "panel_type": "IPS",
+      "weight_kg": 1.54,
+      "has_hdmi": true,
+      "usb_c_charging": true,
+      "os": "Windows 11 Home",
+      "warranty": "Official IL",
+      "warranty_years": 3,
+      "condition": "new",
+      "keyboard_hebrew": "unverified",
+      "sub_scores": {
+        "build": 65,
+        "performance": 65,
+        "future": 82,
+        "screen": 65
+      },
+      "offers": [
+        {
+          "store": "KSP",
+          "price_ils": 3599,
+          "url": "https://ksp.co.il/web/item/430121",
+          "checked_date": "2026-12-06",
+          "in_stock": true
+        }
+      ],
+      "warnings": [
+        "Windows 11 Home (not Pro)",
+        "HDMI 1.4 (max 1080p60)",
+        "Verifier blocked by KSP (403): price, stock, OS, condition and warranty unverified"
+      ],
+      "notes": "KSP spec: 14\" 1920x1200 WVA/IPS, USB-C 3.2 Gen 2 with Power Delivery + DP, HDMI 1.4. Same series as the Zap-listed PV14250-5740.",
+      "verification": {
+        "status": "unverified",
+        "date": "2026-12-06"
+      },
+      "warranty_provider": "Dell — 3-yr on-site, tel. 1-809-444-688 (official importer, per KSP)"
+    },
+    {
+      "model": "Dell Pro 14 Essential IVDP14565S (Ivory build)",
+      "brand": "Dell",
+      "cpu_model": "Intel Core 5 120U",
+      "cpu_tier": "Mid",
+      "ram_gb": 16,
+      "ram_upgradable": "yes",
+      "storage_gb": 512,
+      "storage_type": "SSD (M.2 2230 NVMe)",
+      "screen_inch": 14,
+      "screen_resolution": "1920x1200",
+      "panel_type": "IPS",
+      "weight_kg": 1.54,
+      "has_hdmi": true,
+      "usb_c_charging": true,
+      "os": "Windows 11 Pro",
+      "warranty": "Store",
+      "warranty_years": 1,
+      "condition": "unverified",
+      "keyboard_hebrew": "unverified",
+      "sub_scores": {
+        "build": 65,
+        "performance": 65,
+        "future": 55,
+        "screen": 65
+      },
+      "offers": [
+        {
+          "store": "Ivory",
+          "price_ils": 3795,
+          "url": "https://www.ivory.co.il/dell-pro-14-essential-core-5-120u-16gb-512gb-wuxga-silver-win11-pro.html",
+          "checked_date": "2026-12-06",
+          "in_stock": true
+        }
+      ],
+      "warnings": [
+        "Only 1-yr warranty, given by Ivory (not Dell)",
+        "HDMI 1.4 (max 1080p60)",
+        "Ivory page shows a 'Metziaon' (returned/display unit) notice; 'new' not confirmed. Ask Ivory before buying"
+      ],
+      "notes": "Ivory page: USB-C 10Gbps supports display and charging, HDMI 1.4, 65W charger, 16GB DDR5.",
+      "verification": {
+        "status": "unverified",
+        "date": "2026-12-06"
+      },
+      "warranty_provider": "Ivory store warranty, 1 yr (*8280) — not the Dell importer"
+    }
+  ],
+  "excluded": [
+    {
+      "model": "Dell Pro 15 Essential PV15250 LT-RD33-16481, 15.6\" (₪3,035)",
+      "reason": "USB-C is data-only on 13th-gen plastic-chassis units (Dell spec) — no USB-C charging",
+      "laptop": {
+        "model": "Dell Pro 15 Essential PV15250 LT-RD33-16481",
+        "brand": "Dell",
+        "cpu_model": "Intel Core i5-1334U (13th gen)",
+        "cpu_tier": "Mid",
+        "ram_gb": 16,
+        "ram_upgradable": "yes",
+        "storage_gb": 512,
+        "storage_type": "SSD",
+        "screen_inch": 15.6,
+        "screen_resolution": "1920x1080",
+        "panel_type": "IPS",
+        "weight_kg": 1.9,
+        "has_hdmi": true,
+        "usb_c_charging": false,
+        "os": "Windows 11 Pro",
+        "warranty": "Unknown",
+        "warranty_years": 3,
+        "condition": "new",
+        "keyboard_hebrew": "unverified",
+        "sub_scores": {
+          "build": 65,
+          "performance": 62,
+          "future": 78,
+          "screen": 62
+        },
+        "offers": [
+          {
+            "store": "Graph PC (גרף פי סי)",
+            "price_ils": 3035,
+            "url": "https://www.zap.co.il/compmodels.aspx?modelid=1257977",
+            "checked_date": "2026-12-06",
+            "in_stock": true
+          }
+        ],
+        "warnings": [
+          "Only 1 offer under ₪4,000"
+        ],
+        "notes": "15.6\" FHD 120 Hz. Next offer on Zap is ₪5,025.",
+        "verification": {
+          "status": "pending",
+          "date": "2026-12-06"
+        },
+        "excluded": true,
+        "warranty_provider": "Not stated by the store",
+        "excluded_reason": "USB-C is data-only on 13th-gen plastic-chassis units (Dell spec) — no USB-C charging"
+      }
+    },
+    {
+      "model": "Dell Pro 15 Essential PV15250 LT-RD33-16787, 15.6\" (₪3,215)",
+      "reason": "USB-C is data-only on 13th-gen plastic-chassis units (Dell spec) — no USB-C charging",
+      "laptop": {
+        "model": "Dell Pro 15 Essential PV15250 LT-RD33-16787",
+        "brand": "Dell",
+        "cpu_model": "Intel Core i5-1334U (13th gen)",
+        "cpu_tier": "Mid",
+        "ram_gb": 16,
+        "ram_upgradable": "yes",
+        "storage_gb": 512,
+        "storage_type": "SSD",
+        "screen_inch": 15.6,
+        "screen_resolution": "1920x1080",
+        "panel_type": "IPS",
+        "weight_kg": 1.9,
+        "has_hdmi": true,
+        "usb_c_charging": false,
+        "os": "Windows 11 Home",
+        "warranty": "Unknown",
+        "warranty_years": 3,
+        "condition": "new",
+        "keyboard_hebrew": "unverified",
+        "sub_scores": {
+          "build": 65,
+          "performance": 62,
+          "future": 78,
+          "screen": 62
+        },
+        "offers": [
+          {
+            "store": "PC Online (פיסי אונליין)",
+            "price_ils": 3215,
+            "url": "https://www.zap.co.il/compmodels.aspx?modelid=1264715",
+            "checked_date": "2026-12-06",
+            "in_stock": true
+          }
+        ],
+        "warnings": [
+          "Windows 11 Home (not Pro)"
+        ],
+        "notes": "15.6\" FHD 120 Hz.",
+        "verification": {
+          "status": "pending",
+          "date": "2026-12-06"
+        },
+        "excluded": true,
+        "warranty_provider": "Not stated by the store",
+        "excluded_reason": "USB-C is data-only on 13th-gen plastic-chassis units (Dell spec) — no USB-C charging"
+      }
+    },
+    {
+      "model": "Dell Pro 15 Essential PV15250 LT-RD33-16485, 15.6\" (₪3,527)",
+      "reason": "USB-C is data-only on 13th-gen plastic-chassis units (Dell spec) — no USB-C charging",
+      "laptop": {
+        "model": "Dell Pro 15 Essential PV15250 LT-RD33-16485",
+        "brand": "Dell",
+        "cpu_model": "Intel Core i5-1334U (13th gen)",
+        "cpu_tier": "Mid",
+        "ram_gb": 16,
+        "ram_upgradable": "yes",
+        "storage_gb": 1024,
+        "storage_type": "SSD",
+        "screen_inch": 15.6,
+        "screen_resolution": "1920x1080",
+        "panel_type": "IPS",
+        "weight_kg": 1.9,
+        "has_hdmi": true,
+        "usb_c_charging": false,
+        "os": "Windows 11 Home",
+        "warranty": "Unknown",
+        "warranty_years": 3,
+        "condition": "new",
+        "keyboard_hebrew": "unverified",
+        "sub_scores": {
+          "build": 65,
+          "performance": 62,
+          "future": 78,
+          "screen": 62
+        },
+        "offers": [
+          {
+            "store": "PC Online (פיסי אונליין)",
+            "price_ils": 3527,
+            "url": "https://www.zap.co.il/compmodels.aspx?modelid=1257978",
+            "checked_date": "2026-12-06",
+            "in_stock": true
+          }
+        ],
+        "warnings": [
+          "Windows 11 Home (not Pro)"
+        ],
+        "notes": "Same as LT-RD33-16787 but 1 TB SSD.",
+        "verification": {
+          "status": "pending",
+          "date": "2026-12-06"
+        },
+        "excluded": true,
+        "warranty_provider": "Not stated by the store",
+        "excluded_reason": "USB-C is data-only on 13th-gen plastic-chassis units (Dell spec) — no USB-C charging"
+      }
+    },
+    {
+      "model": "Dell Pro 15 Essential PV15250 LT-RD33-16792, 15.6\" (₪2,910)",
+      "reason": "USB-C is data-only on 13th-gen plastic-chassis units (Dell spec) — no USB-C charging",
+      "laptop": {
+        "model": "Dell Pro 15 Essential PV15250 LT-RD33-16792",
+        "brand": "Dell",
+        "cpu_model": "Intel Core i7-1355U (13th gen)",
+        "cpu_tier": "High",
+        "ram_gb": 16,
+        "ram_upgradable": "yes",
+        "storage_gb": 512,
+        "storage_type": "SSD",
+        "screen_inch": 15.6,
+        "screen_resolution": "1920x1080",
+        "panel_type": "IPS",
+        "weight_kg": 1.9,
+        "has_hdmi": true,
+        "usb_c_charging": false,
+        "os": "Windows 11 Home",
+        "warranty": "Unknown",
+        "warranty_years": 3,
+        "condition": "new",
+        "keyboard_hebrew": "unverified",
+        "sub_scores": {
+          "build": 65,
+          "performance": 72,
+          "future": 78,
+          "screen": 62
+        },
+        "offers": [
+          {
+            "store": "TLV Media Center",
+            "price_ils": 2910,
+            "url": "https://www.zap.co.il/compmodels.aspx?modelid=1264723",
+            "checked_date": "2026-12-06",
+            "in_stock": true
+          },
+          {
+            "store": "PC Online (פיסי אונליין)",
+            "price_ils": 3920,
+            "url": "https://www.zap.co.il/compmodels.aspx?modelid=1264723",
+            "checked_date": "2026-12-06",
+            "in_stock": true
+          },
+          {
+            "store": "Zap shop (official importer)",
+            "price_ils": 3941,
+            "url": "https://www.zap.co.il/compmodels.aspx?modelid=1264723",
+            "checked_date": "2026-12-06",
+            "in_stock": true
+          }
+        ],
+        "warnings": [
+          "Windows 11 Home (not Pro)",
+          "Cheapest offer (₪2,910): 1-yr warranty, OS not in title"
+        ],
+        "notes": "3-year-warranty offers start at ₪3,920; official-importer offer ₪3,941.",
+        "verification": {
+          "status": "pending",
+          "date": "2026-12-06"
+        },
+        "excluded": true,
+        "warranty_provider": "Not stated by the store",
+        "excluded_reason": "USB-C is data-only on 13th-gen plastic-chassis units (Dell spec) — no USB-C charging"
+      }
+    },
+    {
+      "model": "Lenovo ThinkPad E16 Gen 2 21MA0066IV (₪3,538)",
+      "reason": "Sold without Windows (no OS / DOS)",
+      "laptop": {
+        "model": "Lenovo ThinkPad E16 Gen 2 21MA0066IV",
+        "brand": "Lenovo",
+        "cpu_model": "Intel Core Ultra 5 125U",
+        "cpu_tier": "Mid",
+        "ram_gb": 16,
+        "ram_upgradable": "unverified",
+        "storage_gb": 512,
+        "storage_type": "SSD",
+        "screen_inch": 16,
+        "screen_resolution": "1920x1200",
+        "panel_type": "IPS",
+        "weight_kg": 1.81,
+        "has_hdmi": true,
+        "usb_c_charging": "unverified",
+        "os": "None (DOS)",
+        "warranty": "Unknown",
+        "warranty_years": 3,
+        "warranty_provider": "Not stated",
+        "condition": "new",
+        "sub_scores": {
+          "build": 80,
+          "performance": 70,
+          "future": 80,
+          "screen": 75
+        },
+        "offers": [
+          {
+            "store": "TLV Media Center",
+            "price_ils": 3538,
+            "url": "https://www.zap.co.il/compmodels.aspx?modelid=1236016",
+            "checked_date": "2026-12-06",
+            "in_stock": true
+          }
+        ],
+        "warnings": [],
+        "notes": "",
+        "excluded": true,
+        "excluded_reason": "Sold without Windows (no OS / DOS)"
+      }
+    },
+    {
+      "model": "Lenovo ThinkBook 16 G7 21MS005HIV (₪3,788)",
+      "reason": "Sold without Windows; no HDMI listed",
+      "laptop": {
+        "model": "Lenovo ThinkBook 16 G7 21MS005HIV",
+        "brand": "Lenovo",
+        "cpu_model": "Intel Core Ultra 5 125U",
+        "cpu_tier": "Mid",
+        "ram_gb": 16,
+        "ram_upgradable": "yes",
+        "storage_gb": 512,
+        "storage_type": "SSD",
+        "screen_inch": 16,
+        "screen_resolution": "1920x1200",
+        "panel_type": "IPS",
+        "weight_kg": 1.7,
+        "has_hdmi": false,
+        "usb_c_charging": "unverified",
+        "os": "None",
+        "warranty": "Unknown",
+        "warranty_years": null,
+        "warranty_provider": "Not stated",
+        "condition": "new",
+        "sub_scores": {
+          "build": 70,
+          "performance": 70,
+          "future": 80,
+          "screen": 75
+        },
+        "offers": [
+          {
+            "store": "Adas Computers",
+            "price_ils": 3788,
+            "url": "https://www.zap.co.il/compmodels.aspx?modelid=1227174",
+            "checked_date": "2026-12-06",
+            "in_stock": true
+          }
+        ],
+        "warnings": [],
+        "notes": "",
+        "excluded": true,
+        "excluded_reason": "Sold without Windows; no HDMI listed"
+      }
+    },
+    {
+      "model": "HP EliteBook 660 G11 A37U9ET (₪3,539)",
+      "reason": "Sold without Windows (no OS listed)",
+      "laptop": {
+        "model": "HP EliteBook 660 G11 A37U9ET",
+        "brand": "HP",
+        "cpu_model": "Intel Core Ultra 5 125U",
+        "cpu_tier": "Mid",
+        "ram_gb": 16,
+        "ram_upgradable": "unverified",
+        "storage_gb": 512,
+        "storage_type": "SSD",
+        "screen_inch": 16,
+        "screen_resolution": "1920x1200",
+        "panel_type": "IPS",
+        "weight_kg": 1.74,
+        "has_hdmi": true,
+        "usb_c_charging": "unverified",
+        "os": "None",
+        "warranty": "Unknown",
+        "warranty_years": 1,
+        "warranty_provider": "Not stated",
+        "condition": "new",
+        "sub_scores": {
+          "build": 82,
+          "performance": 70,
+          "future": 60,
+          "screen": 75
+        },
+        "offers": [
+          {
+            "store": "TLV Media Center",
+            "price_ils": 3539,
+            "url": "https://www.zap.co.il/compmodels.aspx?modelid=1226953",
+            "checked_date": "2026-12-06",
+            "in_stock": true
+          }
+        ],
+        "warnings": [],
+        "notes": "",
+        "excluded": true,
+        "excluded_reason": "Sold without Windows (no OS listed)"
+      }
+    },
+    {
+      "model": "Dell Pro 16 PC16250 LT-RD33-16146 (₪3,389)",
+      "reason": "Ships with Ubuntu, not Windows",
+      "laptop": {
+        "model": "Dell Pro 16 PC16250 LT-RD33-16146",
+        "brand": "Dell",
+        "cpu_model": "Intel Core 5 120U",
+        "cpu_tier": "Mid",
+        "ram_gb": 16,
+        "ram_upgradable": "unverified",
+        "storage_gb": 512,
+        "storage_type": "SSD",
+        "screen_inch": 16,
+        "screen_resolution": "1920x1200",
+        "panel_type": "unverified",
+        "weight_kg": 1.92,
+        "has_hdmi": true,
+        "usb_c_charging": "unverified",
+        "os": "Ubuntu (Linux)",
+        "warranty": "Unknown",
+        "warranty_years": 3,
+        "warranty_provider": "Not stated",
+        "condition": "new",
+        "sub_scores": {
+          "build": 75,
+          "performance": 65,
+          "future": 78,
+          "screen": 65
+        },
+        "offers": [
+          {
+            "store": "Hatzi Hinam",
+            "price_ils": 3389,
+            "url": "https://www.zap.co.il/compmodels.aspx?modelid=1252124",
+            "checked_date": "2026-12-06",
+            "in_stock": true
+          }
+        ],
+        "warnings": [],
+        "notes": "",
+        "excluded": true,
+        "excluded_reason": "Ships with Ubuntu, not Windows"
+      }
+    },
+    {
+      "model": "Asus ExpertBook B1 B1503CVA-S71790 (₪3,790)",
+      "reason": "Sold without Windows (no OS)",
+      "laptop": {
+        "model": "Asus ExpertBook B1 B1503CVA-S71790",
+        "brand": "Asus",
+        "cpu_model": "Intel Core i7-13620H",
+        "cpu_tier": "High",
+        "ram_gb": 16,
+        "ram_upgradable": "unverified",
+        "storage_gb": 512,
+        "storage_type": "SSD",
+        "screen_inch": 15.6,
+        "screen_resolution": "1920x1080",
+        "panel_type": "unverified",
+        "weight_kg": 1.68,
+        "has_hdmi": true,
+        "usb_c_charging": "unverified",
+        "os": "None",
+        "warranty": "Unknown",
+        "warranty_years": 1,
+        "warranty_provider": "Not stated",
+        "condition": "new",
+        "sub_scores": {
+          "build": 60,
+          "performance": 80,
+          "future": 50,
+          "screen": 55
+        },
+        "offers": [
+          {
+            "store": "Hatzi Hinam",
+            "price_ils": 3790,
+            "url": "https://www.zap.co.il/compmodels.aspx?modelid=1253529",
+            "checked_date": "2026-12-06",
+            "in_stock": true
+          }
+        ],
+        "warnings": [],
+        "notes": "",
+        "excluded": true,
+        "excluded_reason": "Sold without Windows (no OS)"
+      }
+    },
+    {
+      "model": "HP ProBook 4 G1iR B39X7AT (₪4,672)",
+      "reason": "Over ₪4,000",
+      "laptop": {
+        "model": "HP ProBook 4 G1iR B39X7AT",
+        "brand": "HP",
+        "cpu_model": "Intel Core 5 120U",
+        "cpu_tier": "Mid",
+        "ram_gb": 16,
+        "ram_upgradable": "unverified",
+        "storage_gb": 512,
+        "storage_type": "SSD",
+        "screen_inch": 14,
+        "screen_resolution": "1920x1200",
+        "panel_type": "IPS",
+        "weight_kg": 1.4,
+        "has_hdmi": true,
+        "usb_c_charging": "unverified",
+        "os": "Windows 11 Pro",
+        "warranty": "Official IL",
+        "warranty_years": 4,
+        "warranty_provider": "C-Data (סי דאטה), official importer — per Karmel PC offer on Zap",
+        "condition": "new",
+        "sub_scores": {
+          "build": 75,
+          "performance": 65,
+          "future": 85,
+          "screen": 65
+        },
+        "offers": [
+          {
+            "store": "PC Online",
+            "price_ils": 4672,
+            "url": "https://www.zap.co.il/compmodels.aspx?modelid=1250270",
+            "checked_date": "2026-12-06",
+            "in_stock": true
+          },
+          {
+            "store": "Karmel PC (official importer)",
+            "price_ils": 4699,
+            "url": "https://www.zap.co.il/compmodels.aspx?modelid=1250270",
+            "checked_date": "2026-12-06",
+            "in_stock": true
+          }
+        ],
+        "warnings": [],
+        "notes": "",
+        "excluded": true,
+        "excluded_reason": "Over ₪4,000"
+      }
+    },
+    {
+      "model": "Lenovo ThinkPad E16 Gen 3 21SR006PIV (₪5,133)",
+      "reason": "Over ₪4,000"
+    },
+    {
+      "model": "HP 200 G2i 14 DN6H5AT (₪4,279)",
+      "reason": "Over ₪4,000",
+      "laptop": {
+        "model": "HP 200 G2i 14 DN6H5AT",
+        "brand": "HP",
+        "cpu_model": "Intel Core 7 150U",
+        "cpu_tier": "High",
+        "ram_gb": 24,
+        "ram_upgradable": "unverified",
+        "storage_gb": 512,
+        "storage_type": "SSD",
+        "screen_inch": 14,
+        "screen_resolution": "unverified",
+        "panel_type": "unverified",
+        "weight_kg": null,
+        "has_hdmi": true,
+        "usb_c_charging": "unverified",
+        "os": "Windows 11 Pro",
+        "warranty": "Official IL",
+        "warranty_years": null,
+        "warranty_provider": "Machshevet (מחשבת), per Zap offer",
+        "condition": "new",
+        "sub_scores": {
+          "build": 55,
+          "performance": 74,
+          "future": 55,
+          "screen": 55
+        },
+        "offers": [
+          {
+            "store": "Zap offer (warranty: Machshevet)",
+            "price_ils": 4279,
+            "url": "https://www.zap.co.il/compmodels.aspx?modelid=1266732",
+            "checked_date": "2026-12-06",
+            "in_stock": true
+          }
+        ],
+        "warnings": [],
+        "notes": "",
+        "excluded": true,
+        "excluded_reason": "Over ₪4,000"
+      }
+    },
+    {
+      "model": "HP ProBook 450 G10 B39NQAT, 15.6\" (₪4,854)",
+      "reason": "Over ₪4,000",
+      "laptop": {
+        "model": "HP ProBook 450 G10 B39NQAT",
+        "brand": "HP",
+        "cpu_model": "Intel Core i5-1334U (13th gen)",
+        "cpu_tier": "Mid",
+        "ram_gb": 16,
+        "ram_upgradable": "unverified",
+        "storage_gb": 512,
+        "storage_type": "SSD",
+        "screen_inch": 15.6,
+        "screen_resolution": "1920x1080",
+        "panel_type": "IPS",
+        "weight_kg": 1.79,
+        "has_hdmi": true,
+        "usb_c_charging": "unverified",
+        "os": "Windows 11 Pro",
+        "warranty": "Unknown",
+        "warranty_years": null,
+        "warranty_provider": "Not stated",
+        "condition": "new",
+        "sub_scores": {
+          "build": 75,
+          "performance": 62,
+          "future": 70,
+          "screen": 58
+        },
+        "offers": [
+          {
+            "store": "Dio Plus",
+            "price_ils": 4854,
+            "url": "https://www.zap.co.il/compmodels.aspx?modelid=1240904",
+            "checked_date": "2026-12-06",
+            "in_stock": true
+          }
+        ],
+        "warnings": [],
+        "notes": "",
+        "excluded": true,
+        "excluded_reason": "Over ₪4,000"
+      }
+    },
+    {
+      "model": "Asus ExpertBook B1 B1503CVA-S70867, 15.6\" (₪3,390)",
+      "reason": "Sold without Windows (no OS)",
+      "laptop": {
+        "model": "Asus ExpertBook B1 B1503CVA-S70867",
+        "brand": "Asus",
+        "cpu_model": "Intel Core i7-1355U (13th gen)",
+        "cpu_tier": "High",
+        "ram_gb": 16,
+        "ram_upgradable": "unverified",
+        "storage_gb": 512,
+        "storage_type": "SSD",
+        "screen_inch": 15.6,
+        "screen_resolution": "1920x1080",
+        "panel_type": "unverified",
+        "weight_kg": 1.65,
+        "has_hdmi": true,
+        "usb_c_charging": "unverified",
+        "os": "None",
+        "warranty": "Unknown",
+        "warranty_years": 1,
+        "warranty_provider": "Not stated",
+        "condition": "new",
+        "sub_scores": {
+          "build": 60,
+          "performance": 72,
+          "future": 50,
+          "screen": 55
+        },
+        "offers": [
+          {
+            "store": "Hatzi Hinam",
+            "price_ils": 3390,
+            "url": "https://www.zap.co.il/compmodels.aspx?modelid=1248072",
+            "checked_date": "2026-12-06",
+            "in_stock": true
+          }
+        ],
+        "warnings": [],
+        "notes": "",
+        "excluded": true,
+        "excluded_reason": "Sold without Windows (no OS)"
+      }
+    },
+    {
+      "model": "Dell Pro 14 Essential PV14250-7043 (KSP, ₪3,599)",
+      "reason": "Ships with Linux, not Windows",
+      "laptop": {
+        "model": "Dell Pro 14 Essential PV14250-7043 (KSP)",
+        "brand": "Dell",
+        "cpu_model": "Intel Core 7 150U",
+        "cpu_tier": "High",
+        "ram_gb": 16,
+        "ram_upgradable": "yes",
+        "storage_gb": 512,
+        "storage_type": "SSD",
+        "screen_inch": 14,
+        "screen_resolution": "1920x1200",
+        "panel_type": "IPS",
+        "weight_kg": 1.54,
+        "has_hdmi": true,
+        "usb_c_charging": true,
+        "os": "Linux",
+        "warranty": "Official IL",
+        "warranty_years": 3,
+        "warranty_provider": "Dell — 3-yr on-site (official importer, per KSP)",
+        "condition": "new",
+        "sub_scores": {
+          "build": 65,
+          "performance": 72,
+          "future": 82,
+          "screen": 65
+        },
+        "offers": [
+          {
+            "store": "KSP",
+            "price_ils": 3599,
+            "url": "https://ksp.co.il/web/item/432097",
+            "checked_date": "2026-12-06",
+            "in_stock": true
+          }
+        ],
+        "warnings": [],
+        "notes": "",
+        "excluded": true,
+        "excluded_reason": "Ships with Linux, not Windows"
+      }
+    },
+    {
+      "model": "Dell Pro 14 Essential PV14250-5271 (Ivory)",
+      "reason": "Listed as not available at Ivory"
+    },
+    {
+      "model": "Dell Vostro V3440-6137 (Bug, ₪2,499)",
+      "reason": "USB-C is data-only (no USB-C charging); also out of stock",
+      "laptop": {
+        "model": "Dell Vostro V3440-6137 (Bug)",
+        "brand": "Dell",
+        "cpu_model": "Intel Core i5-1334U (13th gen)",
+        "cpu_tier": "Mid",
+        "ram_gb": 16,
+        "ram_upgradable": "unverified",
+        "storage_gb": 512,
+        "storage_type": "SSD",
+        "screen_inch": 14,
+        "screen_resolution": "1920x1200",
+        "panel_type": "IPS",
+        "weight_kg": 1.57,
+        "has_hdmi": true,
+        "usb_c_charging": false,
+        "os": "Windows 11 Home",
+        "warranty": "Official IL",
+        "warranty_years": 3,
+        "warranty_provider": "Dell, 3 yr (per Bug)",
+        "condition": "new",
+        "sub_scores": {
+          "build": 60,
+          "performance": 62,
+          "future": 70,
+          "screen": 62
+        },
+        "offers": [
+          {
+            "store": "Bug",
+            "price_ils": 2499,
+            "url": "https://www.bug.co.il/brand/dell/vostro/v3440/6137/titan/grey",
+            "checked_date": "2026-12-06",
+            "in_stock": false
+          }
+        ],
+        "warnings": [],
+        "notes": "",
+        "excluded": true,
+        "excluded_reason": "USB-C is data-only (no USB-C charging); also out of stock"
+      }
+    },
+    {
+      "model": "Bug: all Windows laptops ₪2,500–4,000",
+      "reason": "Only consumer lines (IdeaPad, Vivobook, OmniBook, HP 14) — no business-class model in range"
+    },
+    {
+      "model": "Ivory: APOLLOX ONYX/NEO BOOK (₪2,990–3,890)",
+      "reason": "Ivory house brand, no business-line build/durability data — not considered"
+    },
+    {
+      "model": "KSP: ThinkPad / Latitude / ProBook / ExpertBook / Vostro",
+      "reason": "None in stock at KSP (search returned no laptops)"
+    }
+  ],
+  "verifier_note": "Independent verifier (2026-12-06): price, Windows, HDMI, USB-C charging and SSD confirmed for all 5 on Zap + manufacturer specs. All marked 'unverified' only because no Zap listing explicitly says 'new' (none says refurbished). Second run (15.6\"): Latitude 3540 confirmed; 4 Dell Pro 15 Essential SKUs excluded — USB-C is data-only on 13th-gen plastic-chassis units. Third run (2026-12-06, all 8): 6 pass (H1-H6 confirmed via Zap + Dell/HP/Lenovo/Asus specs; RAM upgradable on all 6). Asus B1400 warranty length not stated on Zap. KSP PV14250-5271 unverified (KSP blocked the verifier). Ivory IVDP14565S unverified: 'new' condition not confirmed.",
+  "search_note": "2026-12-06: Zap + direct checks of KSP, Ivory and Bug (built-in browser, cookies rejected, no login)."
+}

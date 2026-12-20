@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Dashboard</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#e8ecf4;font:15px/1.5 "Segoe UI",system-ui,sans-serif;background:#0f1320}
+header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid #232b42}
+h1{font-size:20px;margin:0} h2{font-size:16px;margin:26px 0 10px}
+main{max-width:980px;margin:0 auto;padding:4px 20px 40px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{padding:3px 10px;border-radius:99px;font-size:12px;font-weight:700;background:#232b42;color:#c3cbdc}
+.tag.warn{background:#4a3a12;color:#ffd77a} .tag.ok{background:#123a2a;color:#7be0b0} .tag.bad{background:#4a1d1d;color:#ffb4a0}
+.note{margin:14px 0 0;padding:12px 14px;border-radius:10px;background:#171c2c;border:1px solid #2c3550;color:#c3cbdc}
+.note.warn{border-color:#6b5520} .note:empty{display:none}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:16px}
+.card{padding:14px;border-radius:12px;background:#171c2c;border:1px solid #2c3550}
+.card b{display:block;font-size:22px} .card span{color:#9aa6bf;font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+button{padding:11px 16px;border:0;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;color:#0b1220;background:#6ea8ff}
+button.quiet{background:#232b42;color:#e8ecf4} button:disabled{opacity:.5;cursor:wait}
+.run{padding:14px;border-radius:12px;background:#171c2c;border:1px solid #2c3550;margin-bottom:10px}
+.run .top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;color:#9aa6bf;font-size:13px}
+.run p{margin:8px 0 0} .run ul{margin:8px 0 0;padding-left:20px} .run li{margin:4px 0}
+.empty{color:#9aa6bf}
+form{margin:0}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1 id="name">Dashboard</h1>
+    <div class="tags" id="tags"></div>
+  </div>
+  <form method="post" action="/logout"><button class="quiet">Sign out</button></form>
+</header>
+<main>
+  <div class="note warn" id="wake"></div>
+  <div class="note" id="message"></div>
+
+  <div class="cards">
+    <div class="card"><b id="runs">-</b><span>runs today</span></div>
+    <div class="card"><b id="tokens">-</b><span>tokens today</span></div>
+    <div class="card"><b id="refused">-</b><span>refused calls</span></div>
+    <div class="card"><b id="remembered">-</b><span>remembered items</span></div>
+  </div>
+  <div class="note" id="memory"></div>
+
+  <div class="actions">
+    <button id="run-now">Run now</button>
+    <button class="quiet" id="pause">Pause all runs</button>
+  </div>
+
+  <h2>Waiting for you</h2>
+  <div id="waiting"><p class="empty">Nothing yet.</p></div>
+
+  <h2>Last runs</h2>
+  <div id="results"><p class="empty">No runs since the app started. Press "Run now", or wait for the schedule.</p></div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text !== undefined) e.textContent = text; return e; };
+let paused = false;
+
+function when(iso) {
+  const d = new Date(iso);
+  return isNaN(d) ? iso : d.toLocaleString([], {dateStyle: "short", timeStyle: "short"});
+}
+
+function tag(text, cls) { return el("span", "tag " + (cls || ""), text); }
+
+function show(o) {
+  $("wake").textContent = "";
+  $("name").textContent = o.service;
+  document.title = o.service + " · Dashboard";
+  const tags = $("tags"); tags.replaceChildren();
+  tags.append(o.mode === "mock" ? tag("Demo data (mock, free)", "warn") : tag("Live: Claude API (" + o.model + ")", "ok"));
+  tags.append(o.shadow ? tag("Shadow mode: propose only", "ok") : tag("Shadow mode OFF: actions are real", "bad"));
+  if (o.env !== "prod") tags.append(tag("Running on " + o.env));
+  if (o.paused) tags.append(tag("PAUSED", "bad"));
+  paused = o.paused;
+  $("pause").textContent = o.paused ? "Resume runs" : "Pause all runs";
+  $("run-now").disabled = o.paused;
+  $("runs").textContent = o.runs_today + " of " + o.runs_cap;
+  $("tokens").textContent = o.tokens_today.toLocaleString() + " of " + o.tokens_cap.toLocaleString();
+  $("refused").textContent = o.refused_total;
+  $("remembered").textContent = o.remembered;
+  $("memory").textContent = "Memory since " + when(o.started_at) + ". A free host erases it when it sleeps, restarts or deploys, so these numbers and the runs below start again from zero.";
+
+  const waiting = $("waiting"), results = $("results");
+  waiting.replaceChildren(); results.replaceChildren();
+  let open = 0;
+  for (const r of o.results) {
+    const box = el("div", "run");
+    const top = el("div", "top");
+    top.append(tag(r.ok ? "OK" : "Failed", r.ok ? "ok" : "bad"), tag(r.source), tag(r.mode === "mock" ? "Demo data" : "Live"), el("span", "", when(r.at)));
+    box.append(top);
+    const res = r.result || {};
+    box.append(el("p", "", res.summary || r.summary || ""));
+    const props = Array.isArray(res.proposals) ? res.proposals : [];
+    if (props.length) {
+      const ul = el("ul");
+      for (const p of props) ul.append(el("li", "", (p.id ? p.id + ": " : "") + (p.proposal || JSON.stringify(p))));
+      box.append(ul);
+      if (r.shadow && open < 5) {
+        const w = box.cloneNode(true); waiting.append(w); open++;
+      }
+    }
+    results.append(box);
+  }
+  if (!open) waiting.append(el("p", "empty", o.shadow ? "Nothing waiting. Proposals from runs appear here for you to review." : "Shadow mode is off: nothing waits for review."));
+  if (!o.results.length) results.append(el("p", "empty", "No runs since the app started. Press \"Run now\", or wait for the schedule."));
+}
+
+async function call(path, method) {
+  const r = await fetch(path, {method: method || "GET", headers: {"X-Requested-With": "dashboard"}, credentials: "same-origin"});
+  if (r.status === 401) { location.href = "/login"; throw new Error("signed out"); }
+  const type = r.headers.get("content-type") || "";
+  if (!type.includes("application/json")) throw new Error("waking");
+  return [r.status, await r.json()];
+}
+
+async function refresh() {
+  try {
+    const [, o] = await call("/api/overview");
+    show(o);
+  } catch (e) {
+    if (e.message !== "signed out") $("wake").textContent = "The app is waking up or cannot be reached. A free host needs up to a minute after it sleeps. This page tries again by itself.";
+  }
+}
+
+$("run-now").onclick = async () => {
+  $("run-now").disabled = true;
+  $("message").textContent = "Running...";
+  try {
+    const [code, body] = await call("/api/run", "POST");
+    const text = {423: "Paused: resume first.", 429: "A limit was reached: " + (body.error || ""), 500: "The run failed. Check the Render logs."}[code];
+    $("message").textContent = code === 200 ? "Done: " + (body.summary || "") : (text || "Not started: " + (body.error || code));
+  } catch (e) {
+    $("message").textContent = "No answer: the app may be waking up. Try again in a minute.";
+  }
+  await refresh();
+};
+
+$("pause").onclick = async () => {
+  try { await call(paused ? "/api/resume" : "/api/pause", "POST"); } catch (e) {}
+  refresh();
+};
+
+refresh();
+setInterval(refresh, 15000);
+</script>
+</body>
+</html>

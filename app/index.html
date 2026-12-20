@@ -1,0 +1,320 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Laptop Finder Panel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: engineering datasheet, exact and calm.
+   IDEA: a component selection sheet — parametric filters left, matching parts right.
+   PICTURE: the ranked result cards with score bars are the working picture.
+   COLOUR/TYPE: cobalt title strip, white, black, pale cobalt zones; Space Grotesk + Inter.
+   LAYOUT: narrow strip, filter column + results grid, compare and excluded below. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a0d18);--ink:light-dark(#0b0f1a,#e8ecf8);--mute:light-dark(#5a6275,#9aa3ba);--zone:light-dark(#eef2ff,#131a30);--line:light-dark(#d6dcef,#273152);--co:#1240e0;--co2:light-dark(#1240e0,#7d98ff);--ok:light-dark(#12703a,#5fd38d);--warn:light-dark(#8a5300,#f2b54a);--bad:light-dark(#a3202a,#ff8a8f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:600;margin:0;text-wrap:balance}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--co2);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.strip{background:var(--co);color:#fff;padding:18px max(4vw,16px);display:flex;flex-wrap:wrap;gap:8px 24px;align-items:end;justify-content:space-between}
+.strip h1{font-size:clamp(24px,3.2vw,34px);line-height:1.05}
+.strip p{margin:4px 0 0;opacity:.85;font-size:14px}
+.src{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13px}
+.src .pill{background:rgba(255,255,255,.16);border-radius:999px;padding:4px 10px;white-space:nowrap}
+.src label.btn{background:#fff;color:var(--co);border-radius:8px;padding:8px 12px;font-weight:600;cursor:pointer;min-height:40px;display:inline-flex;align-items:center}
+.src input[type=file]{position:absolute;opacity:0;width:1px;height:1px}
+</style>
+<header class="strip">
+  <div>
+    <h1>Laptop finder: control panel</h1>
+    <p>Robust Windows work laptops for an electronic engineer, sold in Israel. Prices in ₪, VAT included.</p>
+  </div>
+  <div class="src">
+    <span class="pill" id="srcLabel">Demo data</span>
+    <span class="pill" id="srcDate"></span>
+    <label class="btn">Load results.json<input type="file" id="fileIn" accept=".json,application/json"></label>
+  </div>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:300px minmax(0,1fr);gap:24px;padding:24px max(4vw,16px);max-width:1400px;margin:0 auto}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+aside{background:var(--zone);border-radius:12px;padding:16px;align-self:start}
+@media(min-width:861px){aside{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow:auto}}
+fieldset{border:0;border-top:1px solid var(--line);margin:0;padding:12px 0}
+fieldset:first-of-type{border-top:0;padding-top:0}
+legend{font-family:"Space Grotesk",sans-serif;font-weight:600;font-size:14px;padding:0;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer;font-size:14px}
+.chip[aria-pressed=true]{background:var(--co);border-color:var(--co);color:#fff}
+.row{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.row b{color:var(--ink);font-weight:600;white-space:nowrap}
+input[type=range]{width:100%;accent-color:var(--co);height:28px}
+.tog{display:flex;align-items:center;gap:8px;font-size:14px;min-height:34px;cursor:pointer}
+.tog input{width:18px;height:18px;accent-color:var(--co)}
+.wt{display:grid;grid-template-columns:96px minmax(0,1fr) 40px;align-items:center;gap:6px;font-size:13px}
+.wt span:last-child{text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+.ghost{border:1px solid var(--line);background:transparent;border-radius:8px;padding:6px 10px;min-height:36px;cursor:pointer;font-size:13px}
+</style>
+<div class="wrap">
+<aside aria-label="Filters and trade-offs">
+  <fieldset>
+    <legend>Price range</legend>
+    <div class="row"><span>Min</span><b id="pMinV"></b></div>
+    <input type="range" id="pMin" min="2500" max="4000" step="50" value="2500" aria-label="Minimum price">
+    <div class="row"><span>Max</span><b id="pMaxV"></b></div>
+    <input type="range" id="pMax" min="2500" max="4000" step="50" value="4000" aria-label="Maximum price">
+  </fieldset>
+  <fieldset><legend>Memory (minimum)</legend><div class="chips" data-f="ram"></div></fieldset>
+  <fieldset><legend>Storage (minimum)</legend><div class="chips" data-f="sto"></div></fieldset>
+  <fieldset><legend>CPU level (minimum)</legend><div class="chips" data-f="cpu"></div></fieldset>
+  <fieldset><legend>Screen size (maximum)</legend><div class="chips" data-f="scr"></div></fieldset>
+  <fieldset><legend>Resolution</legend><div class="chips" data-f="res"></div></fieldset>
+  <fieldset><legend>Brand</legend><div class="chips" data-f="brand"></div></fieldset>
+  <fieldset>
+    <legend>Other</legend>
+    <label class="tog"><input type="checkbox" id="fIps"> IPS screen only</label>
+    <label class="tog"><input type="checkbox" id="fWar" checked> Official Israeli warranty only (importer)</label>
+    <label class="tog"><input type="checkbox" id="fRam"> Upgradable RAM only</label>
+    <label class="tog"><input type="checkbox" id="fVer"> Verified only</label>
+    <label class="tog"><input type="checkbox" id="fRef"> Include refurbished</label>
+  </fieldset>
+  <fieldset>
+    <legend>Trade-offs (weights)</legend>
+    <div id="weights"></div>
+    <div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap">
+      <button class="ghost" id="resetW">Reset weights</button>
+      <button class="ghost" id="resetAll">Reset all filters</button>
+    </div>
+  </fieldset>
+</aside>
+
+<style>
+.top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px}
+.top h2{font-size:20px}
+.top .meta{color:var(--mute);font-size:13px}
+.demo{font-size:12px;color:var(--warn);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:14px}
+.card{border:1px solid var(--line);border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:8px;background:var(--bg)}
+.card.sel{border-color:var(--co2);box-shadow:0 0 0 1px var(--co2)}
+.ch{display:flex;gap:10px;align-items:start}
+.rank{font-family:"Space Grotesk",sans-serif;font-weight:600;background:var(--zone);border-radius:8px;min-width:34px;height:34px;display:grid;place-items:center}
+.ch h3{font-size:16px;line-height:1.25}
+.ch .br{color:var(--mute);font-size:13px}
+.score{margin-left:auto;text-align:right}
+.score b{font-family:"Space Grotesk",sans-serif;font-size:26px;line-height:1;color:var(--co2)}
+.score small{display:block;font-size:11px;color:var(--mute)}
+.specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 12px;font-size:13px;margin:0}
+.specs dt{color:var(--mute)}.specs dd{margin:0 0 4px}
+.bars{display:grid;grid-template-columns:86px minmax(0,1fr) 28px;gap:3px 6px;font-size:12px;align-items:center;color:var(--mute)}
+.bar{height:6px;background:var(--zone);border-radius:3px;overflow:hidden}.bar i{display:block;height:100%;background:var(--co2)}
+.bars span:nth-child(3n){text-align:right;font-variant-numeric:tabular-nums}
+.badges{display:flex;flex-wrap:wrap;gap:5px}
+.bd{font-size:12px;border-radius:6px;padding:2px 7px;border:1px solid currentColor;white-space:nowrap}
+.bd.ok{color:var(--ok)}.bd.warn{color:var(--warn)}.bd.bad{color:var(--bad)}
+.price{display:flex;justify-content:space-between;align-items:baseline;border-top:1px solid var(--line);padding-top:8px;gap:8px}
+.price b{font-family:"Space Grotesk",sans-serif;font-size:20px;white-space:nowrap}
+.price span{font-size:12px;color:var(--mute);text-align:right}
+details.off summary{cursor:pointer;font-size:13px;color:var(--co2);min-height:28px}
+details.off ul{margin:4px 0 0;padding-left:18px;font-size:13px}
+a{color:var(--co2)}
+.empty{border:1px dashed var(--line);border-radius:12px;padding:28px;text-align:center;color:var(--mute)}
+</style>
+<main>
+  <div class="top">
+    <h2 id="countTitle">Results</h2>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <span class="meta" id="hiddenNote"></span>
+      <label class="meta">Sort
+        <select id="sort" class="ghost">
+          <option value="score">Best score</option>
+          <option value="price">Lowest price</option>
+          <option value="build">Best build quality</option>
+          <option value="perf">Best performance</option>
+          <option value="weight">Lightest</option>
+        </select></label>
+    </div>
+  </div>
+  <p class="demo" id="demoNote">Demo data: the laptops below are made up, so you can try the filters. Load the agent's results.json to see real listings.</p>
+  <div class="grid" id="grid"></div>
+
+<style>
+.sec{margin-top:28px}
+.sec h2{font-size:18px;margin-bottom:8px}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{border-bottom:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+th{background:var(--zone);font-weight:600}
+td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.best{color:var(--ok);font-weight:600}
+th.exh{color:var(--bad)}th.exh small{font-weight:400;font-size:11px}
+</style>
+  <section class="sec" id="cmpSec" hidden>
+    <div class="top"><h2>Compare</h2><button class="ghost" id="clearCmp">Clear selection</button></div>
+    <div class="scroll"><table id="cmp"></table></div>
+  </section>
+  <section class="sec">
+    <h2>Excluded by the agent</h2>
+    <p style="font-size:13px;color:var(--mute);margin:0 0 8px">Tick “Compare” to put an excluded laptop next to the recommended ones (up to 3 in total). <span id="cmpNote" style="color:var(--warn)"></span></p>
+    <div class="scroll"><table class="stack" id="exc"></table></div>
+  </section>
+  <details class="sec off">
+    <summary>Paste results JSON instead of loading a file</summary>
+    <textarea id="paste" rows="6" style="width:100%;margin-top:8px;border:1px solid var(--line);border-radius:8px;padding:8px;font:13px/1.4 ui-monospace,monospace;background:var(--zone)"></textarea>
+    <button class="ghost" id="pasteBtn" style="margin-top:6px">Load pasted JSON</button>
+    <span id="pasteErr" style="color:var(--bad);font-size:13px;margin-left:8px"></span>
+  </details>
+</main>
+</div>
+
+<script>
+{
+const DEMO={search_date:"demo",laptops:[
+ {model:"Demo ProLine 15 G4",brand:"Demo brand A",cpu_model:"Core i5-class",cpu_tier:"Mid",ram_gb:16,ram_upgradable:"yes",storage_gb:512,screen_inch:15.6,screen_resolution:"1920x1080",panel_type:"IPS",weight_kg:1.7,has_hdmi:true,usb_c_charging:true,os:"Windows 11 Pro",warranty:"Official IL",warranty_years:3,condition:"new",keyboard_hebrew:true,verification:{status:"pass",date:"demo"},sub_scores:{build:85,performance:70,future:90,screen:70},offers:[{store:"Demo store 1",price_ils:3690,url:"#",checked_date:"demo",in_stock:true},{store:"Demo store 2",price_ils:3790,url:"#",checked_date:"demo",in_stock:true}],warnings:[]},
+ {model:"Demo WorkBook 14",brand:"Demo brand B",cpu_model:"Ryzen 5-class",cpu_tier:"Mid",ram_gb:16,ram_upgradable:"no",storage_gb:512,screen_inch:14,screen_resolution:"1920x1200",panel_type:"IPS",weight_kg:1.4,has_hdmi:true,usb_c_charging:true,os:"Windows 11 Home",warranty:"Official IL",warranty_years:1,condition:"new",keyboard_hebrew:true,verification:{status:"pass",date:"demo"},sub_scores:{build:70,performance:72,future:45,screen:75},offers:[{store:"Demo store 1",price_ils:2990,url:"#",checked_date:"demo",in_stock:true}],warnings:["RAM soldered"]},
+ {model:"Demo Office 16",brand:"Demo brand C",cpu_model:"Core i7-class",cpu_tier:"High",ram_gb:16,ram_upgradable:"yes",storage_gb:1024,screen_inch:16,screen_resolution:"1920x1200",panel_type:"IPS",weight_kg:1.9,has_hdmi:true,usb_c_charging:true,os:"Windows 11 Pro",warranty:"Official IL",warranty_years:3,condition:"new",keyboard_hebrew:true,verification:{status:"unverified",date:"demo"},sub_scores:{build:80,performance:88,future:85,screen:80},offers:[{store:"Demo store 3",price_ils:3980,url:"#",checked_date:"demo",in_stock:true}],warnings:["USB-C charging unverified"]},
+ {model:"Demo Value 15",brand:"Demo brand B",cpu_model:"Core i3-class",cpu_tier:"Entry",ram_gb:8,ram_upgradable:"yes",storage_gb:256,screen_inch:15.6,screen_resolution:"1920x1080",panel_type:"TN",weight_kg:1.8,has_hdmi:true,usb_c_charging:true,os:"Windows 11 Home",warranty:"Official IL",warranty_years:1,condition:"new",keyboard_hebrew:true,verification:{status:"pass",date:"demo"},sub_scores:{build:45,performance:35,future:55,screen:40},offers:[{store:"Demo store 2",price_ils:2550,url:"#",checked_date:"demo",in_stock:true}],warnings:["8 GB RAM"]},
+ {model:"Demo Tough 15 R",brand:"Demo brand A",cpu_model:"Core i5-class",cpu_tier:"Mid",ram_gb:16,ram_upgradable:"yes",storage_gb:512,screen_inch:15.6,screen_resolution:"1920x1080",panel_type:"IPS",weight_kg:1.8,has_hdmi:true,usb_c_charging:true,os:"Windows 11 Pro",warranty:"Importer",warranty_years:1,condition:"refurbished",keyboard_hebrew:false,verification:{status:"pass",date:"demo"},sub_scores:{build:88,performance:65,future:60,screen:68},offers:[{store:"Demo store 4",price_ils:2700,url:"#",checked_date:"demo",in_stock:true}],warnings:["Refurbished"]},
+ {model:"Demo Studio 17",brand:"Demo brand C",cpu_model:"Ryzen 7-class",cpu_tier:"High",ram_gb:32,ram_upgradable:"yes",storage_gb:1024,screen_inch:17.3,screen_resolution:"2560x1440",panel_type:"IPS",weight_kg:2.4,has_hdmi:true,usb_c_charging:true,os:"Windows 11 Home",warranty:"Official IL",warranty_years:2,condition:"new",keyboard_hebrew:true,verification:{status:"pass",date:"demo"},sub_scores:{build:65,performance:95,future:80,screen:90},offers:[{store:"Demo store 3",price_ils:3950,url:"#",checked_date:"demo",in_stock:true}],warnings:[]}
+],excluded:[{model:"Demo Slim 14",reason:"No HDMI port"},{model:"Demo Budget 15",reason:"Sold without Windows (FreeDOS)"}]};
+
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const nis=n=>"₪"+Math.round(n).toLocaleString("en-US");
+const TIERS=["Entry","Mid","High"];
+const WDEF={build:25,performance:25,future:20,screen:10,storage:10,price:10};
+const WLAB={build:"Build quality",performance:"Performance",future:"Future-proof",screen:"Screen",storage:"Storage",price:"Price"};
+const OPTS={ram:[[8,"8 GB"],[16,"16 GB"],[32,"32 GB"]],sto:[[256,"256 GB"],[512,"512 GB"],[1024,"1 TB"]],cpu:[[0,"Entry"],[1,"Mid"],[2,"High"]],scr:[[14,'14"'],[15.6,'15.6"'],[16,'16"'],[17.3,'17.3"']],res:[["fhd","Full HD or higher"],["above","Above Full HD"]]};
+const DEF={pMin:2500,pMax:4000,ram:8,sto:256,cpu:0,scr:15.6,res:"fhd",brand:[],ips:false,war:true,upg:false,ver:false,ref:false};
+let S=JSON.parse(JSON.stringify(DEF)),W={...WDEF},data=DEMO,cmp=new Set(),sortBy="score";
+
+const best=l=>{const o=(l.offers||[]).filter(o=>o.in_stock!==false&&+o.price_ils>0).sort((a,b)=>a.price_ils-b.price_ils);return o[0]||(l.offers||[])[0]||{price_ils:0}};
+const px=r=>{const m=String(r||"").match(/(\d+)\s*[x×]\s*(\d+)/);return m?(+m[1])*(+m[2]):0};
+const clamp=v=>Math.max(0,Math.min(100,v));
+function subs(l){
+  const s=l.sub_scores||{},p=best(l).price_ils,t=TIERS.indexOf(l.cpu_tier);
+  return{
+    build:s.build??50,
+    performance:s.performance??clamp(30+t*25+(l.ram_gb>=32?20:l.ram_gb>=16?12:0)),
+    future:s.future??clamp((l.ram_upgradable==="yes"?50:l.ram_upgradable==="no"?10:25)+(l.warranty_years>=3?50:l.warranty_years>=2?35:15)),
+    screen:s.screen??clamp((l.screen_inch>=15.6?40:25)+(px(l.screen_resolution)>2073600?35:20)+(l.panel_type==="IPS"?25:0)),
+    storage:s.storage??(l.storage_gb>=1024?100:l.storage_gb>=512?75:30),
+    price:clamp((4000-p)/15)
+  };
+}
+function score(l){const s=subs(l),tot=Object.values(W).reduce((a,b)=>a+b,0)||1;return Math.round(Object.keys(W).reduce((a,k)=>a+s[k]*W[k],0)/tot)}
+function pass(l){
+  const p=best(l).price_ils,t=TIERS.indexOf(l.cpu_tier);
+  if(p<S.pMin||p>S.pMax)return false;
+  if((l.ram_gb||0)<S.ram||(l.storage_gb||0)<S.sto||t<S.cpu)return false;
+  if((+l.screen_inch||0)>S.scr+0.05)return false;
+  const r=px(l.screen_resolution);if(S.res==="fhd"&&r&&r<2073600)return false;if(S.res==="above"&&r<=2073600)return false;
+  if(S.brand.length&&!S.brand.includes(l.brand))return false;
+  if(S.ips&&l.panel_type!=="IPS")return false;
+  if(S.war&&l.warranty!=="Official IL")return false;
+  if(S.upg&&l.ram_upgradable!=="yes")return false;
+  if(S.ver&&(l.verification||{}).status!=="pass")return false;
+  if(!S.ref&&l.condition&&l.condition!=="new")return false;
+  return true;
+}
+
+function chips(){
+  OPTS.brand=[...new Set(data.laptops.map(l=>l.brand))].sort().map(b=>[b,b]);
+  document.querySelectorAll(".chips").forEach(box=>{
+    const f=box.dataset.f,multi=f==="brand";
+    box.innerHTML=OPTS[f].map(([v,t],i)=>{const on=multi?S[f].includes(v):S[f]===v;return`<button class="chip" data-i="${i}" aria-pressed="${on}">${esc(t)}</button>`}).join("");
+    box.onclick=e=>{const b=e.target.closest(".chip");if(!b)return;const v=OPTS[f][+b.dataset.i][0];
+      if(multi){S[f]=S[f].includes(v)?S[f].filter(x=>x!==v):[...S[f],v]}else S[f]=v;chips();render()};
+  });
+}
+function weights(){
+  const tot=Object.values(W).reduce((a,b)=>a+b,0)||1;
+  $("weights").innerHTML=Object.keys(W).map(k=>`<label class="wt"><span>${WLAB[k]}</span><input type="range" min="0" max="50" value="${W[k]}" data-k="${k}" aria-label="${WLAB[k]} weight"><span>${Math.round(W[k]/tot*100)}%</span></label>`).join("");
+}
+$("weights").addEventListener("input",e=>{const k=e.target.dataset.k;if(!k)return;W[k]=+e.target.value;
+  const tot=Object.values(W).reduce((a,b)=>a+b,0)||1;
+  $("weights").querySelectorAll(".wt").forEach(r=>{const kk=r.querySelector("input").dataset.k;r.lastElementChild.textContent=Math.round(W[kk]/tot*100)+"%"});render()});
+
+function badges(l){
+  const v=(l.verification||{}).status,out=[];
+  if(v==="pass")out.push(`<span class="bd ok">Verified ✓${l.verification.date&&l.verification.date!=="demo"?" "+esc(l.verification.date):""}</span>`);
+  else if(v==="unverified")out.push(`<span class="bd warn">Not fully verified</span>`);
+  (l.warnings||[]).forEach(w=>out.push(`<span class="bd warn">${esc(w)}</span>`));
+  if(l.ram_upgradable==="no"&&!(l.warnings||[]).some(w=>/solder/i.test(w)))out.push(`<span class="bd warn">RAM soldered</span>`);
+  return out.join("");
+}
+function card(l,i){
+  const s=subs(l),b=best(l),id=l.model;
+  return`<article class="card${cmp.has(id)?" sel":""}">
+  <div class="ch"><div class="rank">${i+1}</div><div><h3>${esc(l.model)}</h3><div class="br">${esc(l.brand)} · ${esc(l.condition||"new")}</div></div>
+  <div class="score"><b>${score(l)}</b><small>score</small></div></div>
+  <dl class="specs">
+   <div><dt>CPU</dt><dd>${esc(l.cpu_model)} (${esc(l.cpu_tier)})</dd></div>
+   <div><dt>Memory</dt><dd>${esc(l.ram_gb)} GB, ${l.ram_upgradable==="yes"?"upgradable":l.ram_upgradable==="no"?"soldered":"upgrade unverified"}</dd></div>
+   <div><dt>Storage</dt><dd>${l.storage_gb>=1024?esc(l.storage_gb/1024)+" TB":esc(l.storage_gb)+" GB"} SSD</dd></div>
+   <div><dt>Screen</dt><dd>${esc(l.screen_inch)}" ${esc(l.screen_resolution)} ${esc(l.panel_type||"")}</dd></div>
+   <div><dt>Windows</dt><dd>${esc(l.os)}</dd></div>
+   <div><dt>Warranty</dt><dd>${esc(l.warranty)}${l.warranty_years?", "+esc(l.warranty_years)+" yr":""}</dd></div>
+   <div style="grid-column:1/-1"><dt>Warranty by</dt><dd>${esc(l.warranty_provider||"Not stated")}</dd></div>
+   <div><dt>Weight</dt><dd>${l.weight_kg?esc(l.weight_kg)+" kg":"unverified"}</dd></div>
+  </dl>
+  <div class="bars">${Object.keys(WLAB).map(k=>`<span>${WLAB[k]}</span><div class="bar"><i style="width:${Math.round(s[k])}%"></i></div><span>${Math.round(s[k])}</span>`).join("")}</div>
+  <div class="badges">${badges(l)}</div>
+  <div class="price"><b>${nis(b.price_ils)}</b><span>${esc(b.store||"")}${b.checked_date?"<br>checked "+esc(b.checked_date):""}</span></div>
+  <details class="off"><summary>${(l.offers||[]).length} store offer(s)</summary><ul>${(l.offers||[]).slice().sort((a,c)=>a.price_ils-c.price_ils).map(o=>`<li>${/^https?:/.test(o.url||"")?`<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.store)}</a>`:esc(o.store)}: ${nis(o.price_ils)}${o.in_stock===false?" (out of stock)":""}</li>`).join("")}</ul></details>
+  <label class="tog"><input type="checkbox" data-cmp="${esc(id)}" ${cmp.has(id)?"checked":""}> Compare</label>
+  </article>`;
+}
+function render(){
+  $("pMinV").textContent=nis(S.pMin);$("pMaxV").textContent=nis(S.pMax);
+  const all=data.laptops||[],shown=all.filter(pass);
+  const key={score:l=>-score(l),price:l=>best(l).price_ils,build:l=>-subs(l).build,perf:l=>-subs(l).performance,weight:l=>+l.weight_kg||99}[sortBy];
+  shown.sort((a,b)=>key(a)-key(b));
+  $("countTitle").textContent=`${shown.length} laptop${shown.length===1?"":"s"} match`;
+  $("hiddenNote").textContent=all.length-shown.length?`${all.length-shown.length} hidden by filters`:"";
+  $("grid").innerHTML=shown.length?shown.map(card).join(""):`<div class="empty">No laptops match these filters. Loosen a filter or press “Reset all filters”.</div>`;
+  renderCmp();renderExc();
+}
+$("grid").addEventListener("change",e=>{const id=e.target.dataset.cmp;if(id===undefined)return;
+  if(e.target.checked){if(cmp.size>=3){e.target.checked=false;$("cmpNote").textContent="You can compare up to 3 laptops. Untick one first.";return}cmp.add(id)}else cmp.delete(id);$("cmpNote").textContent="";render()});
+function renderCmp(){
+  const pool=[...(data.laptops||[]),...(data.excluded||[]).map(x=>x.laptop).filter(Boolean)];const ls=cmp.size?[...cmp].map(id=>pool.find(l=>l.model===id)).filter(Boolean):[];$("cmpSec").hidden=ls.length<2;if(ls.length<2)return;
+  const rows=[["Status",l=>l.excluded?"Excluded: "+(l.excluded_reason||""):"Recommended"],["Score",l=>score(l),1],["Best price",l=>best(l).price_ils,-1,nis],["CPU",l=>`${l.cpu_model} (${l.cpu_tier})`],["Memory (GB)",l=>l.ram_gb,1],["RAM upgradable",l=>l.ram_upgradable],["Storage (GB)",l=>l.storage_gb,1],["Screen",l=>`${l.screen_inch}" ${l.screen_resolution} ${l.panel_type||""}`],["Weight (kg)",l=>l.weight_kg,-1],["Warranty",l=>`${l.warranty}${l.warranty_years?", "+l.warranty_years+" yr":""}`],["Warranty by",l=>l.warranty_provider||"Not stated"],["Build quality",l=>Math.round(subs(l).build),1],["Performance",l=>Math.round(subs(l).performance),1],["Future-proof",l=>Math.round(subs(l).future),1],["Verified",l=>(l.verification||{}).status||"—"]];
+  $("cmp").innerHTML=`<tr><th></th>${ls.map(l=>`<th${l.excluded?' class="exh"':''}>${esc(l.model)}${l.excluded?'<br><small>excluded by agent</small>':''}</th>`).join("")}</tr>`+rows.map(([n,f,dir,fmt])=>{const vals=ls.map(f);const tgt=dir?(dir>0?Math.max(...vals):Math.min(...vals)):null;
+    return`<tr><th>${n}</th>${vals.map(v=>`<td class="${typeof v==="number"?"n":""} ${dir&&v===tgt?"best":""}">${esc(fmt?fmt(v):v)}</td>`).join("")}</tr>`}).join("");
+}
+function renderExc(){const e=data.excluded||[];$("exc").innerHTML=e.length?`<tr><th>Model</th><th>Reason</th><th>Compare</th></tr>`+e.map(x=>`<tr><td>${esc(x.model)}</td><td>${esc(x.reason)}</td><td>${x.laptop?`<label class="tog"><input type="checkbox" data-cmp="${esc(x.laptop.model)}" ${cmp.has(x.laptop.model)?"checked":""}> Compare</label>`:'<span style="color:var(--mute)">No spec data</span>'}</td></tr>`).join(""):`<tr><td>None</td></tr>`}
+$("exc").addEventListener("change",e=>{const id=e.target.dataset.cmp;if(id===undefined)return;if(e.target.checked){if(cmp.size>=3){e.target.checked=false;$("cmpNote").textContent="You can compare up to 3 laptops. Untick one first.";return}cmp.add(id)}else cmp.delete(id);$("cmpNote").textContent="";render();if(cmp.size>=2)$("cmpSec").scrollIntoView({behavior:"smooth",block:"start"})});
+
+function load(d,label){
+  if(!d||!Array.isArray(d.laptops))throw new Error("The JSON has no \"laptops\" list.");
+  data=d;cmp.clear();S.brand=[];
+  const demo=d===DEMO;$("demoNote").hidden=!demo;$("srcLabel").textContent=demo?"Demo data":label;
+  $("srcDate").textContent=demo?"Not searched yet":`Searched ${d.search_date||"date unknown"}`;
+  chips();renderExc();render();
+}
+$("fileIn").addEventListener("change",e=>{const f=e.target.files[0];if(!f)return;f.text().then(t=>{try{load(JSON.parse(t),f.name)}catch(err){$("srcLabel").textContent="Could not read file: "+err.message}})});
+$("pasteBtn").addEventListener("click",()=>{$("pasteErr").textContent="";try{load(JSON.parse($("paste").value),"Pasted results")}catch(err){$("pasteErr").textContent=err.message}});
+$("paste").addEventListener("input",()=>$("pasteErr").textContent="");
+["pMin","pMax"].forEach(id=>$(id).addEventListener("input",e=>{let v=+e.target.value;
+  if(id==="pMin"&&v>S.pMax)v=S.pMax;if(id==="pMax"&&v<S.pMin)v=S.pMin;e.target.value=v;S[id]=v;render()}));
+[["fIps","ips"],["fWar","war"],["fRam","upg"],["fVer","ver"],["fRef","ref"]].forEach(([id,k])=>$(id).addEventListener("change",e=>{S[k]=e.target.checked;render()}));
+$("sort").addEventListener("change",e=>{sortBy=e.target.value;render()});
+$("resetW").addEventListener("click",()=>{W={...WDEF};weights();render()});
+$("resetAll").addEventListener("click",()=>{S=JSON.parse(JSON.stringify(DEF));$("pMin").value=S.pMin;$("pMax").value=S.pMax;
+  $("fIps").checked=false;$("fWar").checked=true;$("fRam").checked=false;$("fVer").checked=false;$("fRef").checked=false;chips();render()});
+$("clearCmp").addEventListener("click",()=>{cmp.clear();render()});
+weights();load(DEMO,"Demo data");
+}
+</script>
+</body>
+</html>

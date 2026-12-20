@@ -1,0 +1,284 @@
+{
+  "name": "My app \u00b7 nightly run",
+  "nodes": [
+    {
+      "parameters": {
+        "rule": {
+          "interval": [
+            {
+              "triggerAtHour": 3
+            }
+          ]
+        }
+      },
+      "id": "adf730c8-2130-4037-9078-9f9a9c4a234f",
+      "name": "Every night 03:00",
+      "type": "n8n-nodes-base.scheduleTrigger",
+      "typeVersion": 1.2,
+      "position": [
+        0,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "url": "https://YOUR-APP.onrender.com/healthz",
+        "options": {
+          "timeout": 90000
+        }
+      },
+      "id": "7261f8b6-289c-4a4d-bce3-38baf35f8300",
+      "name": "Wake the app",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        220,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 2,
+      "waitBetweenTries": 3000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "amount": 60,
+        "unit": "seconds"
+      },
+      "id": "5e816fae-cc0d-4949-bc4c-46227f712ad6",
+      "name": "Give it a minute",
+      "type": "n8n-nodes-base.wait",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        300
+      ],
+      "webhookId": "aed1f691-9e40-4b07-b85c-4baf9aac369f"
+    },
+    {
+      "parameters": {
+        "url": "https://YOUR-APP.onrender.com/healthz",
+        "options": {
+          "timeout": 30000
+        }
+      },
+      "id": "877be424-cbb0-455d-924a-40815ae5fe7a",
+      "name": "Is it awake?",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        660,
+        300
+      ],
+      "retryOnFail": true,
+      "maxTries": 5,
+      "waitBetweenTries": 5000,
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "method": "POST",
+        "url": "https://YOUR-APP.onrender.com/run",
+        "authentication": "genericCredentialType",
+        "genericAuthType": "httpHeaderAuth",
+        "sendHeaders": true,
+        "headerParameters": {
+          "parameters": [
+            {
+              "name": "X-Run-Source",
+              "value": "n8n"
+            }
+          ]
+        },
+        "sendBody": true,
+        "specifyBody": "json",
+        "jsonBody": "{}",
+        "options": {
+          "response": {
+            "response": {
+              "fullResponse": true,
+              "neverError": true
+            }
+          },
+          "timeout": 120000
+        }
+      },
+      "id": "5869afc7-ec81-4991-81e4-efb18160d8e5",
+      "name": "Run my orchestration",
+      "type": "n8n-nodes-base.httpRequest",
+      "typeVersion": 4.2,
+      "position": [
+        880,
+        300
+      ],
+      "onError": "continueRegularOutput"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "loose"
+          },
+          "conditions": [
+            {
+              "id": "4344ca4f-9410-4e27-97b3-99a80c951e74",
+              "leftValue": "={{ $json.statusCode }}",
+              "rightValue": 200,
+              "operator": {
+                "type": "number",
+                "operation": "equals"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "fd75f5f9-a2a0-459a-9c0b-3bc2e96abb77",
+      "name": "Did it work?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        300
+      ]
+    },
+    {
+      "parameters": {
+        "sendTo": "YOUR-OWN-EMAIL@example.com",
+        "subject": "=Nightly run: {{ $json.body.summary }}",
+        "emailType": "text",
+        "message": "={{ $json.body.summary }}\n\nPROPOSALS (shadow mode: nothing was sent or done for real)\n{{ ($json.body.proposals || []).map(p => '- ' + p.id + ': ' + p.proposal).join('\\n') || 'none' }}\n\nMode: {{ $json.body.mode }}. Shadow mode: {{ $json.body.shadow }}",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "064f3487-0ff5-4422-9a5c-8029d6f664f0",
+      "name": "Email the digest",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1320,
+        180
+      ],
+      "webhookId": "f0896ab5-d9dc-496b-b3f8-7568cbcadfd5"
+    },
+    {
+      "parameters": {
+        "sendTo": "YOUR-OWN-EMAIL@example.com",
+        "subject": "Nightly run FAILED",
+        "emailType": "text",
+        "message": "=The nightly run did not complete.\n\nStatus code: {{ $json.statusCode || 'no answer from the app' }}\n\nWhat the code means: 401 = wrong token. 429 = a limit was reached. 423 = paused. 503 = the app was still waking up, or RUN_TOKEN is missing in Render. 500 or no answer = check the Render logs.\n\nNothing was sent or done for real.",
+        "options": {
+          "appendAttribution": false
+        }
+      },
+      "id": "3b01ae2a-386e-4c9d-bacb-9867aa64d9cb",
+      "name": "Email an alert",
+      "type": "n8n-nodes-base.gmail",
+      "typeVersion": 2.1,
+      "position": [
+        1320,
+        420
+      ],
+      "webhookId": "8d9cb005-2519-4578-916e-174a87522651"
+    },
+    {
+      "parameters": {
+        "content": "## Before you publish\n1. Replace YOUR-APP (3 steps) and YOUR-OWN-EMAIL (2 steps).\n2. Run my orchestration: Credential = your app's Header Auth (name X-Run-Token).\n3. Both emails: Credential = THIS app's own Gmail login.\n4. Test: one normal run, one with a wrong token, one with the app asleep.\nNo retry on 'Run my orchestration': each retry is a full, possibly paid, run.",
+        "height": 260,
+        "width": 420,
+        "color": 4
+      },
+      "id": "9f97157b-6f60-42a4-926d-309257f0c92f",
+      "name": "Read me",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [
+        -40,
+        -20
+      ]
+    }
+  ],
+  "connections": {
+    "Every night 03:00": {
+      "main": [
+        [
+          {
+            "node": "Wake the app",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Wake the app": {
+      "main": [
+        [
+          {
+            "node": "Give it a minute",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Give it a minute": {
+      "main": [
+        [
+          {
+            "node": "Is it awake?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Is it awake?": {
+      "main": [
+        [
+          {
+            "node": "Run my orchestration",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Run my orchestration": {
+      "main": [
+        [
+          {
+            "node": "Did it work?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Did it work?": {
+      "main": [
+        [
+          {
+            "node": "Email the digest",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Email an alert",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "pinData": {}
+}
