@@ -1,0 +1,21 @@
+account_id,name,plan,seats,arr_usd,renewal_date,csm,csm_email,contact_name,contact_email,flags,emails_last_7d
+A-101,Orbit Logistics,Enterprise,120,96000,2027-02-04,Dana Levi,dana@tasklane.example,Ravit Shem,ravit@orbit-logistics.example,,0
+A-102,Kestrel Health,Enterprise,80,72000,2027-03-20,Dana Levi,dana@tasklane.example,Iris Moran,iris@kestrel-health.example,,1
+A-103,Bluepine Studios,Team,25,9000,2027-01-28,Omer Katz,omer@tasklane.example,Tal Avni,tal@bluepine.example,,0
+A-104,Marlow and Finch,Team,40,18000,2027-06-30,Omer Katz,omer@tasklane.example,Ben Marlow,ben@marlowfinch.example,,0
+A-105,Nordwind Energy,Enterprise,200,150000,2027-02-18,Dana Levi,dana@tasklane.example,Karin Holt,karin@nordwind.example,vip,1
+A-106,Pixelhaus,Team,12,4800,2027-02-10,Noa Ben-David,noa@tasklane.example,Lior Pix,lior@pixelhaus.example,,0
+A-107,Tamar Foods,Team,60,27000,2027-09-01,Noa Ben-David,noa@tasklane.example,Tamar Gil,tamar@tamarfoods.example,,0
+A-108,Quill Legal,Team,30,14400,2027-04-15,Omer Katz,omer@tasklane.example,Adi Quill,adi@quill-legal.example,legal_hold,0
+A-109,Greenfield Schools,Pro,300,40000,2027-07-01,Noa Ben-David,noa@tasklane.example,Hila Green,hila@greenfield-schools.example,,0
+A-110,Helix Robotics,Enterprise,150,120000,2027-02-25,Dana Levi,dana@tasklane.example,Yoav Helix,yoav@helix-robotics.example,,0
+A-111,Sparrow Travel,Team,18,6600,2027-01-31,Noa Ben-David,noa@tasklane.example,Mia Sparrow,mia@sparrow-travel.example,,0
+A-112,Dune Dental Group,Pro,90,55000,2027-05-12,Omer Katz,omer@tasklane.example,Eli Dune,eli@dunedental.example,,0
+A-113,Lumen Retail,Pro,70,38000,2027-03-02,Noa Ben-David,noa@tasklane.example,Shai Lumen,shai@lumen-retail.example,,0
+A-114,Atlas Freight,Team,35,15500,2027-12-01,Omer Katz,omer@tasklane.example,Gil Atlas,gil@atlasfreight.example,do_not_contact,0
+A-115,Cobalt Media,Team,22,9900,2027-02-14,Noa Ben-David,noa@tasklane.example,Dor Cobalt,dor@cobaltmedia.example,,0
+A-116,Riverbend Clinic,Pro,45,26000,2027-08-19,Dana Levi,dana@tasklane.example,Nir Bend,nir@riverbend-clinic.example,,0
+A-117,Zenith Cycles,Team,15,5400,2027-01-25,Omer Katz,omer@tasklane.example,Uri Zenith,uri@zenithcycles.example,,0
+A-118,Oakridge Capital,Enterprise,110,88000,2027-04-02,Dana Levi,dana@tasklane.example,Rina Oak,rina@oakridge-capital.example,,0
+A-119,Polar Bakeries,Team,10,3600,2027-10-10,Noa Ben-David,noa@tasklane.example,Pnina Polar,pnina@polarbakeries.example,,0
+A-120,Summit Outdoor,Pro,55,31000,2027-02-08,Omer Katz,omer@tasklane.example,Zohar Summit,zohar@summit-outdoor.example,,0

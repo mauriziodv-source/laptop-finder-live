@@ -1,0 +1,3 @@
+run_id,started,file,events_in,duplicates,quarantined,proposed,done,escalated,stopped_reason
+R-20261220-192533,2026-12-20T19:25:33+02:00,night_1.csv,12,0,0,13,0,2,
+R-20261227-125909,2026-12-27T12:59:09+02:00,night_2.csv,14,3,0,9,0,2,

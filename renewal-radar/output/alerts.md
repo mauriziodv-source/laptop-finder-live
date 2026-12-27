@@ -1,0 +1,4 @@
+- 2026-12-20T19:25:33+02:00 [ESCALATE] E-1005 Sparrow Travel (Noa Ben-David): sounds like leaving: escalate to Noa Ben-David now (rule 5)
+- 2026-12-20T19:25:33+02:00 [ESCALATE] E-1007 Helix Robotics (Dana Levi): P1 ticket: escalate to Dana Levi now (rule 5)
+- 2026-12-27T12:59:09+02:00 [ESCALATE] E-2002 Orbit Logistics (Dana Levi): second risk signal in 3 days, ARR 96,000, renewal in 23 days (rule 8)
+- 2026-12-27T12:59:09+02:00 [ESCALATE] E-2009 Nordwind Energy (Dana Levi): second risk signal in 3 days, ARR 150,000, renewal in 37 days (rule 8)

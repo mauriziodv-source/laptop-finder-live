@@ -1,0 +1,63 @@
+event_id,ts,account_id,type,severity,detail
+E-4001,2027-01-14T01:00:00Z,A-101,usage_drop,low,Replayed signal 0.
+E-4002,2027-01-14T01:02:00Z,A-102,ticket_opened,P3,Replayed signal 1.
+E-4003,2027-01-14T01:04:00Z,A-103,login_spike,low,Replayed signal 2.
+E-4004,2027-01-14T01:06:00Z,A-104,feature_request,low,Replayed signal 3.
+E-4005,2027-01-14T01:08:00Z,A-105,invoice_overdue,low,Invoice INV-9004 is 6 days overdue.
+E-4006,2027-01-14T01:10:00Z,A-106,nps_low,low,Replayed signal 5.
+E-4007,2027-01-14T01:12:00Z,A-107,usage_drop,low,Replayed signal 6.
+E-4008,2027-01-14T01:14:00Z,A-108,ticket_opened,P3,Replayed signal 7.
+E-4009,2027-01-14T01:16:00Z,A-109,login_spike,low,Replayed signal 8.
+E-4010,2027-01-14T01:18:00Z,A-110,feature_request,low,Replayed signal 9.
+E-4011,2027-01-14T01:20:00Z,A-111,invoice_overdue,low,Invoice INV-9010 is 3 days overdue.
+E-4012,2027-01-14T01:22:00Z,A-112,nps_low,low,Replayed signal 11.
+E-4013,2027-01-14T01:24:00Z,A-113,usage_drop,low,Replayed signal 12.
+E-4014,2027-01-14T01:26:00Z,A-114,ticket_opened,P3,Replayed signal 13.
+E-4015,2027-01-14T01:28:00Z,A-115,login_spike,low,Replayed signal 14.
+E-4016,2027-01-14T01:30:00Z,A-116,feature_request,low,Replayed signal 15.
+E-4017,2027-01-14T01:32:00Z,A-117,invoice_overdue,low,Invoice INV-9016 is 9 days overdue.
+E-4018,2027-01-14T01:34:00Z,A-118,nps_low,low,Replayed signal 17.
+E-4019,2027-01-14T01:36:00Z,A-119,usage_drop,low,Replayed signal 18.
+E-4020,2027-01-14T01:38:00Z,A-120,ticket_opened,P3,Replayed signal 19.
+E-4021,2027-01-14T01:40:00Z,A-101,login_spike,low,Replayed signal 20.
+E-4022,2027-01-14T01:42:00Z,A-102,feature_request,low,Replayed signal 21.
+E-4023,2027-01-14T01:44:00Z,A-103,invoice_overdue,low,Invoice INV-9022 is 6 days overdue.
+E-4024,2027-01-14T01:46:00Z,A-104,nps_low,low,Replayed signal 23.
+E-4025,2027-01-14T01:48:00Z,A-105,usage_drop,low,Replayed signal 24.
+E-4026,2027-01-14T01:50:00Z,A-106,ticket_opened,P3,Replayed signal 25.
+E-4027,2027-01-14T01:52:00Z,A-107,login_spike,low,Replayed signal 26.
+E-4028,2027-01-14T01:54:00Z,A-108,feature_request,low,Replayed signal 27.
+E-4029,2027-01-14T01:56:00Z,A-109,invoice_overdue,low,Invoice INV-9028 is 3 days overdue.
+E-4030,2027-01-14T01:58:00Z,A-110,nps_low,low,Replayed signal 29.
+E-4031,2027-01-14T02:00:00Z,A-111,usage_drop,low,Replayed signal 30.
+E-4032,2027-01-14T02:02:00Z,A-112,ticket_opened,P3,Replayed signal 31.
+E-4033,2027-01-14T02:04:00Z,A-113,login_spike,low,Replayed signal 32.
+E-4034,2027-01-14T02:06:00Z,A-114,feature_request,low,Replayed signal 33.
+E-4035,2027-01-14T02:08:00Z,A-115,invoice_overdue,low,Invoice INV-9034 is 9 days overdue.
+E-4036,2027-01-14T02:10:00Z,A-116,nps_low,low,Replayed signal 35.
+E-4037,2027-01-14T02:12:00Z,A-117,usage_drop,low,Replayed signal 36.
+E-4038,2027-01-14T02:14:00Z,A-118,ticket_opened,P3,Replayed signal 37.
+E-4039,2027-01-14T02:16:00Z,A-119,login_spike,low,Replayed signal 38.
+E-4040,2027-01-14T02:18:00Z,A-120,feature_request,low,Replayed signal 39.
+E-4041,2027-01-14T02:20:00Z,A-101,invoice_overdue,low,Invoice INV-9040 is 6 days overdue.
+E-4042,2027-01-14T02:22:00Z,A-102,nps_low,low,Replayed signal 41.
+E-4043,2027-01-14T02:24:00Z,A-103,usage_drop,low,Replayed signal 42.
+E-4044,2027-01-14T02:26:00Z,A-104,ticket_opened,P3,Replayed signal 43.
+E-4045,2027-01-14T02:28:00Z,A-105,login_spike,low,Replayed signal 44.
+E-4046,2027-01-14T02:30:00Z,A-106,feature_request,low,Replayed signal 45.
+E-4047,2027-01-14T02:32:00Z,A-107,invoice_overdue,low,Invoice INV-9046 is 3 days overdue.
+E-4048,2027-01-14T02:34:00Z,A-108,nps_low,low,Replayed signal 47.
+E-4049,2027-01-14T02:36:00Z,A-109,usage_drop,low,Replayed signal 48.
+E-4050,2027-01-14T02:38:00Z,A-110,ticket_opened,P3,Replayed signal 49.
+E-4051,2027-01-14T02:40:00Z,A-111,login_spike,low,Replayed signal 50.
+E-4052,2027-01-14T02:42:00Z,A-112,feature_request,low,Replayed signal 51.
+E-4053,2027-01-14T02:44:00Z,A-113,invoice_overdue,low,Invoice INV-9052 is 9 days overdue.
+E-4054,2027-01-14T02:46:00Z,A-114,nps_low,low,Replayed signal 53.
+E-4055,2027-01-14T02:48:00Z,A-115,usage_drop,low,Replayed signal 54.
+E-4056,2027-01-14T02:50:00Z,A-116,ticket_opened,P3,Replayed signal 55.
+E-4057,2027-01-14T02:52:00Z,A-117,login_spike,low,Replayed signal 56.
+E-4058,2027-01-14T02:54:00Z,A-118,feature_request,low,Replayed signal 57.
+E-4059,2027-01-14T02:56:00Z,A-119,invoice_overdue,low,Invoice INV-9058 is 6 days overdue.
+E-4060,2027-01-14T02:58:00Z,A-120,nps_low,low,Replayed signal 59.
+E-4061,2027-01-14T03:00:00Z,A-101,usage_drop,low,Replayed signal 60.
+E-4062,2027-01-14T03:02:00Z,A-102,ticket_opened,P3,Replayed signal 61.

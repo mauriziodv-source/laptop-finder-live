@@ -1,0 +1,15 @@
+event_id,ts,account_id,type,severity,detail
+E-1001,2027-01-11T01:02:00Z,A-101,usage_drop,medium,Weekly active users down 38% versus the 4-week average.
+E-2001,2027-01-12T01:05:00Z,A-106,usage_drop,high,Weekly active users down 55% since two admins were deactivated.
+E-2002,2027-01-12T01:30:00Z,A-101,ticket_opened,P2,Reports export keeps timing out for our finance team.
+E-2003,2027-01-12T01:52:00Z,A-112,nps_low,medium,"NPS score 5. Comment: it is fine, but pricing is high for what we use."
+E-1007,2027-01-11T03:10:00Z,A-110,ticket_opened,P1,Production sync is down for our whole warehouse team. Nothing is updating.
+E-2004,2027-01-12T02:14:00Z,A-118,ticket_opened,P3,Please apply a 20% loyalty discount to our upcoming renewal.
+E-2005,2027-01-12T02:40:00Z,A-115,invoice_overdue,low,Invoice INV-8871 is 3 days overdue.
+E-2006,2027-01-12T03:02:00Z,A-119,ticket_resolved,P3,"Customer replied: thanks, fixed."
+E-2007,2027-01-12T03:20:00Z,A-109,contact_bounce,medium,Our last email bounced: mailbox does not exist.
+E-1010,2027-01-11T04:12:00Z,A-117,invoice_overdue,medium,Invoice INV-8860 is 16 days overdue.
+E-2008,2027-01-12T03:48:00Z,A-116,login_spike,low,Usage up 35% this week.
+E-2009,2027-01-12T04:10:00Z,A-105,ticket_opened,P2,SAML login fails for about 30 users since this morning.
+E-2010,2027-01-12T04:33:00Z,A-107,feature_request,low,Asks for a Gantt view.
+E-2011,2027-01-12T05:00:00Z,A-103,usage_drop,high,Weekly active users down 70%.

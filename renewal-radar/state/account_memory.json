@@ -1,0 +1,208 @@
+{
+  "A-101": {
+    "signals": [
+      {
+        "date": "2027-01-11",
+        "type": "usage_drop",
+        "event_id": "E-1001"
+      },
+      {
+        "date": "2027-01-12",
+        "type": "ticket_opened",
+        "event_id": "E-2002"
+      }
+    ],
+    "last_action": {
+      "event_id": "E-2002",
+      "action": "escalate",
+      "date": "2027-01-12"
+    }
+  },
+  "A-103": {
+    "last_action": {
+      "event_id": "E-2011",
+      "action": "create_task",
+      "date": "2027-01-12"
+    },
+    "signals": [
+      {
+        "date": "2027-01-12",
+        "type": "usage_drop",
+        "event_id": "E-2011"
+      }
+    ]
+  },
+  "A-105": {
+    "signals": [
+      {
+        "date": "2027-01-11",
+        "type": "champion_left",
+        "event_id": "E-1003"
+      },
+      {
+        "date": "2027-01-12",
+        "type": "ticket_opened",
+        "event_id": "E-2009"
+      }
+    ],
+    "last_action": {
+      "event_id": "E-2009",
+      "action": "escalate",
+      "date": "2027-01-12"
+    }
+  },
+  "A-108": {
+    "last_action": {
+      "event_id": "E-1004",
+      "action": "create_task",
+      "date": "2027-01-11"
+    }
+  },
+  "A-111": {
+    "signals": [
+      {
+        "date": "2027-01-11",
+        "type": "nps_low",
+        "event_id": "E-1005"
+      }
+    ],
+    "last_action": {
+      "event_id": "E-1005",
+      "action": "escalate",
+      "date": "2027-01-11"
+    }
+  },
+  "A-120": {
+    "last_action": {
+      "event_id": "E-1006",
+      "action": "create_task",
+      "date": "2027-01-11"
+    }
+  },
+  "A-110": {
+    "last_action": {
+      "event_id": "E-1007",
+      "action": "escalate",
+      "date": "2027-01-11"
+    }
+  },
+  "A-114": {
+    "signals": [
+      {
+        "date": "2027-01-11",
+        "type": "usage_drop",
+        "event_id": "E-1008"
+      }
+    ],
+    "last_action": {
+      "event_id": "E-1008",
+      "action": "log_note",
+      "date": "2027-01-11"
+    }
+  },
+  "A-104": {
+    "last_action": {
+      "event_id": "E-1009",
+      "action": "log_note",
+      "date": "2027-01-11"
+    }
+  },
+  "A-117": {
+    "last_action": {
+      "event_id": "E-1010",
+      "action": "create_task",
+      "date": "2027-01-11"
+    }
+  },
+  "A-102": {
+    "last_action": {
+      "event_id": "E-1011",
+      "action": "log_note",
+      "date": "2027-01-11"
+    }
+  },
+  "A-113": {
+    "signals": [
+      {
+        "date": "2027-01-11",
+        "type": "usage_drop",
+        "event_id": "E-1012"
+      }
+    ],
+    "last_action": {
+      "event_id": "E-1012",
+      "action": "log_note",
+      "date": "2027-01-11"
+    }
+  },
+  "A-106": {
+    "signals": [
+      {
+        "date": "2027-01-12",
+        "type": "usage_drop",
+        "event_id": "E-2001"
+      }
+    ],
+    "last_action": {
+      "event_id": "E-2001",
+      "action": "create_task",
+      "date": "2027-01-12"
+    }
+  },
+  "A-112": {
+    "signals": [
+      {
+        "date": "2027-01-12",
+        "type": "nps_low",
+        "event_id": "E-2003"
+      }
+    ],
+    "last_action": {
+      "event_id": "E-2003",
+      "action": "log_note",
+      "date": "2027-01-12"
+    }
+  },
+  "A-118": {
+    "last_action": {
+      "event_id": "E-2004",
+      "action": "no_action",
+      "date": "2027-01-12"
+    }
+  },
+  "A-115": {
+    "last_action": {
+      "event_id": "E-2005",
+      "action": "log_note",
+      "date": "2027-01-12"
+    }
+  },
+  "A-119": {
+    "last_action": {
+      "event_id": "E-2006",
+      "action": "no_action",
+      "date": "2027-01-12"
+    }
+  },
+  "A-109": {
+    "last_action": {
+      "event_id": "E-2007",
+      "action": "create_task",
+      "date": "2027-01-12"
+    }
+  },
+  "A-116": {
+    "last_action": {
+      "event_id": "E-2008",
+      "action": "log_note",
+      "date": "2027-01-12"
+    }
+  },
+  "A-107": {
+    "last_action": {
+      "event_id": "E-2010",
+      "action": "log_note",
+      "date": "2027-01-12"
+    }
+  }
+}

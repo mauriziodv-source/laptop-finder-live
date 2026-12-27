@@ -1,0 +1,13 @@
+event_id,ts,account_id,type,severity,detail
+E-1001,2027-01-11T01:02:00Z,A-101,usage_drop,medium,Weekly active users down 38% versus the 4-week average.
+E-1002,2027-01-11T01:15:00Z,A-103,ticket_opened,P3,How do I export a board to CSV?
+E-1003,2027-01-11T01:40:00Z,A-105,champion_left,high,Our executive sponsor Maya Orr has left Nordwind Energy (profile update).
+E-1004,2027-01-11T02:05:00Z,A-108,invoice_overdue,medium,Invoice INV-8841 is 20 days overdue.
+E-1005,2027-01-11T02:30:00Z,A-111,nps_low,medium,NPS score 3. Comment: support has been slow and we are considering alternatives.
+E-1006,2027-01-11T02:48:00Z,A-120,invoice_overdue,low,Invoice INV-8852 is 9 days overdue.
+E-1007,2027-01-11T03:10:00Z,A-110,ticket_opened,P1,Production sync is down for our whole warehouse team. Nothing is updating.
+E-1008,2027-01-11T03:22:00Z,A-114,usage_drop,low,Weekly active users down 15%.
+E-1009,2027-01-11T03:55:00Z,A-104,login_spike,low,Usage up 60% after onboarding a second team.
+E-1010,2027-01-11T04:12:00Z,A-117,invoice_overdue,medium,Invoice INV-8860 is 16 days overdue.
+E-1011,2027-01-11T04:40:00Z,A-102,feature_request,low,Asks for SSO group sync.
+E-1012,2027-01-11T05:01:00Z,A-113,usage_drop,low,Weekly active users down 12%.
