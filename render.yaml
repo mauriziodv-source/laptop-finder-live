@@ -24,6 +24,8 @@ services:
         value: "200000"
       - key: SERVICE_NAME
         value: laptop-finder-mau
+      - key: RESULTS_URL      # where each run reads results.json (public file, not a secret)
+        value: https://raw.githubusercontent.com/mauriziodv-source/laptop-finder-live/main/results.json
       - key: RUN_TOKEN        # you type this value in the Render dashboard
         sync: false
       - key: ANTHROPIC_API_KEY  # optional; without it the desk runs in mock mode

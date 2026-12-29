@@ -118,6 +118,13 @@ def blueprint(cfg, state, store, run_core, today):
     # ---------------- screens
     @bp.get("/")
     def home():
+        # Laptop Finder: the owner's panel (built by app/make_panel.py from control_panel.html)
+        if os.path.exists(os.path.join(ONLINE, "panel.html")):
+            return send_from_directory(ONLINE, "panel.html")
+        return send_from_directory(ONLINE, "dashboard.html")
+
+    @bp.get("/runs")
+    def runs():
         return send_from_directory(ONLINE, "dashboard.html")
 
     # ---------------- data
