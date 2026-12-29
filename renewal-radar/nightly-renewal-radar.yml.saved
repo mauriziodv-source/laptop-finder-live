@@ -1,0 +1,59 @@
+name: nightly-run
+# Runs the Renewal Radar night desk on GitHub's computers. Your own computer can be off.
+# The night desk lives in the renewal-radar/ folder of this repo; the folders named below are inside it.
+# The kit's original version of this file (it called an app on Render) is in go-live-kit.
+# Times are UTC: 01:07 UTC = 03:07 in Israel in winter, 04:07 in summer. GitHub may start a little late.
+# The hour is set HERE. control/schedule.json does not control this workflow.
+# New night: upload a CSV to inbox/. Kill switch: add a file called PAUSE to control/.
+# Memory: state/ and output/ are saved back to the repo after every run.
+on:
+  schedule:
+    - cron: "7 1 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: night-desk
+  cancel-in-progress: false
+
+jobs:
+  night-desk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: renewal-radar
+    env:
+      TZ: Asia/Jerusalem
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run the night desk
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -o pipefail
+          touch "$RUNNER_TEMP/before"
+          flag=""
+          if [ "$EVENT" = "schedule" ]; then flag="--scheduled"; fi
+          python night_desk.py $flag | tee "$RUNNER_TEMP/result.txt"
+          {
+            echo "## Night desk result"
+            cat "$RUNNER_TEMP/result.txt"
+            echo
+            find output -name 'digest_*.md' -newer "$RUNNER_TEMP/before" -exec cat {} +
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Save memory and digest to the repo
+        run: |
+          git config user.name "night-desk"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          # control/ is included only so that used "digest read" and "allow" markers are removed
+          git add -A state output control
+          if git diff --cached --quiet; then echo "Nothing to save"; exit 0; fi
+          git commit -m "night desk run"
+          git pull --rebase
+          git push

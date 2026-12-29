@@ -3,7 +3,7 @@
 # If it is old: Manual Deploy > Deploy latest commit (about 1 minute).
 services:
   - type: web
-    name: my-desk            # becomes https://my-desk.onrender.com (pick a unique name)
+    name: laptop-finder-mau   # becomes https://laptop-finder-mau.onrender.com (pick a unique name)
     runtime: python
     plan: free
     rootDir: app
@@ -23,7 +23,7 @@ services:
       - key: MAX_TOKENS_PER_DAY
         value: "200000"
       - key: SERVICE_NAME
-        value: my-desk
+        value: laptop-finder-mau
       - key: RUN_TOKEN        # you type this value in the Render dashboard
         sync: false
       - key: ANTHROPIC_API_KEY  # optional; without it the desk runs in mock mode
